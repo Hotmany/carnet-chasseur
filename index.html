@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carnet du chasseur</title>
+<meta name="description" content="Guide Chasseur Maîtrise des bêtes pour WoW Forever : jeu, pré-BiS avec fiche perso, talents.">
+<meta name="theme-color" content="#16302A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chasseur">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pine:#16302A; --moss:#20413A; --moss2:#2A5247; --bark:#4A3B2A;
+  --bone:#EDE4D0; --bone2:#B9C7B9; --sage:#8DB8A2; --amber:#E3A535; --amber2:#F4C76A;
+  --rust:#C8673F; --q2:#1eff00; --q3:#3d9bff; --q4:#b75cff;
+  --r-sm:6px; --r-md:12px;
+  --disp:"Big Shoulders Display", "Arial Narrow", sans-serif;
+  --body:"Atkinson Hyperlegible", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--pine);color:var(--bone);font-family:var(--body);font-size:16px;line-height:1.5;
+  background-image:radial-gradient(120% 60% at 100% 0%, #24493F 0%, transparent 60%);background-attachment:fixed;
+  padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--amber2);outline-offset:2px;border-radius:4px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+
+/* en-tête : la griffe */
+header{position:relative;padding:22px 0 10px;overflow:hidden}
+.claw{position:absolute;right:-18px;top:-6px;width:150px;height:150px;opacity:.16;pointer-events:none}
+.ttl{font-family:var(--disp);font-weight:800;font-size:44px;line-height:.92;letter-spacing:.5px;margin:0;color:var(--bone)}
+.ttl small{display:block;font-size:20px;font-weight:600;color:var(--amber);letter-spacing:1px;margin-top:6px;line-height:1.15}
+.sub{color:var(--bone2);font-size:14px;margin:8px 0 0;max-width:46ch}
+
+/* barre du bas */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#11261F;border-top:1px solid #2E5548;
+  display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{flex:1;max-width:240px;background:none;border:0;padding:9px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  color:var(--sage);font-size:13px;cursor:pointer}
+nav.tabs svg{width:26px;height:26px}
+nav.tabs button[aria-selected="true"]{color:var(--amber2)}
+nav.tabs button[aria-selected="true"] svg{filter:drop-shadow(0 0 6px rgba(227,165,53,.45))}
+
+.view{display:none}.view.on{display:block}
+h2{font-family:var(--disp);font-weight:800;font-size:30px;line-height:1;margin:18px 0 10px;letter-spacing:.3px}
+h3{font-family:var(--disp);font-weight:600;font-size:22px;line-height:1.1;margin:0;letter-spacing:.3px}
+p{margin:0 0 10px}
+.mut{color:var(--bone2)}
+.small{font-size:14px}
+
+/* encadrés du guide : volets dépliables */
+details.leaf{background:var(--moss);border-radius:var(--r-md);margin:0 0 10px;border-left:4px solid var(--moss2)}
+details.leaf[open]{border-left-color:var(--amber)}
+details.leaf>summary{list-style:none;cursor:pointer;padding:14px 14px 12px;display:flex;align-items:center;gap:12px}
+details.leaf>summary::-webkit-details-marker{display:none}
+details.leaf>summary img{width:34px;height:34px;border-radius:6px;flex:none;box-shadow:0 0 0 1px #0006}
+details.leaf>summary .st{flex:1;min-width:0}
+details.leaf>summary .st span{display:block;color:var(--bone2);font-size:14px;line-height:1.3}
+details.leaf>summary::after{content:"";width:10px;height:10px;border-right:2px solid var(--sage);border-bottom:2px solid var(--sage);transform:rotate(45deg);margin-right:4px;transition:transform .2s}
+details.leaf[open]>summary::after{transform:rotate(-135deg)}
+.leafbody{padding:0 14px 14px}
+.leafbody ul,.leafbody ol{margin:0 0 10px;padding-left:20px}
+.leafbody li{margin:0 0 6px}
+.leafbody ol.prio{list-style:none;padding:0;counter-reset:p}
+.leafbody ol.prio li{counter-increment:p;position:relative;padding:8px 10px 8px 40px;background:#0000001f;border-radius:var(--r-sm)}
+.leafbody ol.prio li::before{content:counter(p);position:absolute;left:10px;top:7px;width:22px;height:22px;border-radius:50%;background:var(--amber);color:#1b1306;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.note{background:#00000026;border-radius:var(--r-sm);padding:10px 12px;font-size:14px;color:var(--bone2);margin:8px 0 10px}
+.note b{color:var(--bone)}
+
+/* le bandeau du nerf */
+.nerf{background:linear-gradient(135deg,#4a2a1c,#3a2418);border:1px solid #7a4630;border-radius:var(--r-md);padding:14px;margin:6px 0 16px}
+.nerf h3{color:#F0B48F}
+.nerf .row{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px dashed #7a463066}
+.nerf .row:last-of-type{border-bottom:0}
+.nerf .what{flex:1}
+.nerf .delta{font-family:var(--disp);font-weight:800;font-size:20px;color:#FF9B6B;white-space:nowrap}
+.nerf .ok{margin-top:10px;font-size:14px;color:#E8D3C2}
+
+/* liens Wowhead */
+.wh{color:var(--amber2);text-decoration:none;border-bottom:1px solid #f4c76a55}
+.wh.q2{color:var(--q2)}.wh.q3{color:var(--q3)}.wh.q4{color:var(--q4)}
+.wh:hover{border-bottom-color:currentColor}
+
+/* macro */
+.macro{position:relative;background:#0b1a15;border-radius:var(--r-sm);padding:10px 12px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px;white-space:pre;overflow-x:auto;margin:6px 0 12px;color:#d8e6dc}
+.copy{position:absolute;right:6px;top:6px;background:var(--moss2);border:0;border-radius:5px;padding:3px 8px;font-family:var(--body);font-size:12px;cursor:pointer}
+
+/* tableaux compacts (enchants) */
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px;margin:0 0 8px}
+.kv dt{color:var(--sage)}
+.kv dd{margin:0}
+.kv dd .alt{display:block;color:var(--bone2);font-size:13px}
+
+/* équipement */
+.seg{display:flex;background:#0f221c;border-radius:999px;padding:4px;margin:14px 0 12px;position:sticky;top:8px;z-index:5;box-shadow:0 6px 16px #0006}
+.seg button{flex:1;border:0;background:none;border-radius:999px;padding:9px 6px;cursor:pointer;color:var(--sage);font-weight:700;white-space:nowrap;font-size:15px}
+.seg button[aria-selected="true"]{background:var(--amber);color:#1b1306}
+.seg .cnt{font-weight:400;opacity:.85}
+.slot{margin:0 0 16px}
+.slot>h3{display:flex;align-items:baseline;gap:8px;margin:0 0 8px;color:var(--sage)}
+.it{display:flex;gap:12px;align-items:flex-start;background:var(--moss);border-radius:var(--r-md);padding:10px;margin:0 0 8px;position:relative}
+.it.best{background:linear-gradient(90deg,#2a4b3f, var(--moss) 60%)}
+.ico{width:44px;height:44px;border-radius:7px;flex:none;border:2px solid #0008;background:#0003}
+.ico.q2{border-color:#1eff0088}.ico.q3{border-color:#3d9bffaa}.ico.q4{border-color:#b75cffaa}
+.it .bd{flex:1;min-width:0}
+.it .nm{font-weight:700;line-height:1.25}
+.it .tag{display:inline-block;font-size:12px;border-radius:4px;padding:1px 6px;margin-left:4px;vertical-align:1px}
+.tag.o{background:var(--amber);color:#1b1306}.tag.a{background:#ffffff1a;color:var(--bone2)}.tag.x{background:#5a2b22;color:#f3c2ad}
+.chip.lv{background:#ffffff14;color:var(--bone2)}.chip.ok{background:#2f6b45;color:#d8f5d0}
+.farm{background:var(--moss);border-radius:var(--r-md);padding:12px 14px;margin:0 0 12px}
+.farm h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.farm h3 small{font-family:var(--body);font-size:13px;color:var(--amber2);white-space:nowrap}
+.farm .where{font-size:13px;color:var(--bone2);margin:2px 0 8px}
+.fr{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #ffffff12}
+.fr img{width:30px;height:30px;border-radius:5px}
+.fr .nm2{flex:1;min-width:0;font-size:14.5px;line-height:1.25}
+.fr .nm2 span{display:block;font-size:12.5px;color:var(--sage)}
+.fr label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--bone2);cursor:pointer}
+.fr input{width:22px;height:22px;accent-color:var(--amber)}
+.fr.done .nm2 a{text-decoration:line-through;opacity:.6}
+.it .src{font-size:14px;color:var(--bone2);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.chip{font-size:12.5px;background:#00000033;border-radius:4px;padding:2px 6px;color:var(--bone)}
+.chip.k{color:var(--amber2)}
+.fx{font-size:13px;color:#9fe08a;margin-top:5px}
+.add{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--amber);background:none;color:var(--amber2);font-size:24px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.add[aria-pressed="true"]{background:var(--amber);color:#1b1306;font-size:18px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.btn{border:1px solid var(--moss2);background:var(--moss);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px}
+.btn.prim{background:var(--amber);border-color:var(--amber);color:#1b1306;font-weight:700}
+
+/* la fiche */
+.doll{display:grid;grid-template-columns:1fr minmax(0,1.05fr) 1fr;gap:8px;align-items:start}
+.col{display:flex;flex-direction:column;gap:8px}
+.ds{display:flex;align-items:center;gap:7px;background:var(--moss);border-radius:var(--r-sm);padding:5px;min-height:50px;cursor:pointer;border:0;text-align:left;width:100%}
+.col.r .ds{flex-direction:row-reverse;text-align:right}
+.ds .ico{width:38px;height:38px}
+.ds .t{font-size:12px;line-height:1.2;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.ds .t em{display:block;font-style:normal;color:var(--sage);font-size:11px}
+.ds.empty .ico{background:repeating-linear-gradient(45deg,#0002 0 4px,#0000 4px 8px);border-style:dashed;border-color:#ffffff22}
+.ds.empty .t{color:var(--bone2)}
+.center{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:4px}
+.gauge{width:100%;max-width:150px}
+.gauge .lbl{font-family:var(--disp);font-weight:800;font-size:30px;fill:var(--bone)}
+.gauge .lb2{font-size:11px;fill:var(--sage)}
+.gnote{font-size:12px;text-align:center;color:var(--bone2);line-height:1.3}
+.weap{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.statbox{background:var(--moss);border-radius:var(--r-md);padding:12px 14px;margin:14px 0}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px}
+.sv b{display:block;font-family:var(--disp);font-weight:800;font-size:26px;line-height:1}
+.sv span{font-size:12.5px;color:var(--sage)}
+.sv.hit b{color:var(--amber2)}
+.fxl{margin:10px 0 0;padding-left:18px;font-size:14px}
+.fxl li{margin:0 0 4px}
+
+/* talents */
+.tree{background:var(--moss);border-radius:var(--r-md);padding:12px;margin:0 0 14px}
+.tree h3{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.tree h3 b{font-size:28px;color:var(--amber2)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,62px));justify-content:center;gap:12px 14px;position:relative}
+.tal{position:relative;aspect-ratio:1;border-radius:8px;border:0;padding:0;background:#0003;cursor:pointer;overflow:visible}
+.tal img{width:100%;height:100%;border-radius:8px;display:block;filter:grayscale(1) brightness(.45)}
+.tal.on img{filter:none;box-shadow:0 0 0 2px var(--amber)}
+.tal.full img{box-shadow:0 0 0 2px var(--amber2),0 0 12px #e3a53566}
+.tal .rk{position:absolute;right:-4px;bottom:-4px;background:#0d1d18;border:1px solid #ffffff2a;border-radius:5px;font-size:11.5px;padding:0 4px;line-height:17px;color:var(--bone2)}
+.tal.on .rk{color:#1b1306;background:var(--amber);border-color:var(--amber)}
+.blank{aspect-ratio:1}
+.order{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 10px;font-size:14px}
+.order div{display:flex;gap:8px;padding:3px 0;border-bottom:1px solid #ffffff10}
+.order b{font-family:var(--disp);font-weight:800;color:var(--amber2);width:26px;text-align:right;flex:none}
+
+/* feuille du bas */
+.sheetbg{position:fixed;inset:0;background:#000a;z-index:40;display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:#1B3A32;border-radius:16px 16px 0 0;max-width:720px;margin:0 auto;
+  padding:16px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .22s ease;max-height:80vh;overflow:auto}
+.sheet.on{transform:none}
+.sheet .hd{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.sheet .hd img{width:48px;height:48px;border-radius:8px}
+.sheet .x{margin-left:auto;background:none;border:0;font-size:26px;color:var(--sage);cursor:pointer;line-height:1}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--bone);color:#1b1306;border-radius:999px;padding:8px 16px;font-size:14px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.src-list{font-size:13.5px;color:var(--bone2);padding-left:18px}
+.src-list li{margin-bottom:4px}
+footer{color:var(--bone2);font-size:13px;margin:24px 0 10px}
+header .ttl{padding-right:92px}
+.lvbtn{position:absolute;right:0;top:18px;z-index:2;border:1px solid var(--amber);background:#0f221c;color:var(--amber2);border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer;font-size:14px}
+body:not([data-v="guide"]) .lvbtn{top:12px}
+.lvpick{display:flex;align-items:center;justify-content:center;gap:18px;margin:10px 0 6px}
+.lvpick button{width:52px;height:52px;border-radius:50%;border:2px solid var(--amber);background:none;color:var(--amber2);font-size:28px;cursor:pointer}
+.lvpick b{font-family:var(--disp);font-weight:800;font-size:56px;min-width:80px;text-align:center}
+.prog{background:var(--moss);border-radius:var(--r-md);padding:12px 14px;margin:0 0 4px}
+.prog .bar{height:10px;background:#00000040;border-radius:999px;overflow:hidden;margin-top:8px}
+.prog .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--amber2));border-radius:999px;transition:width .3s}
+.prog b{font-family:var(--disp);font-weight:800;font-size:24px;color:var(--amber2)}
+.chip.lv.far{background:#5a2b22;color:#f3c2ad}
+.farm.far{opacity:.82}
+.farm .when{display:inline-block;font-size:12px;background:#5a2b22;color:#f3c2ad;border-radius:4px;padding:1px 6px;margin-left:6px}
+.farm .now{display:inline-block;font-size:12px;background:#2f6b45;color:#d8f5d0;border-radius:4px;padding:1px 6px;margin-left:6px}
+.keys{background:#2a2418;border:1px solid #6b5326;border-radius:var(--r-md);padding:12px 14px;margin:0 0 14px}
+.keys h3{color:var(--amber2);margin-bottom:6px}
+.keys .k{padding:8px 0;border-top:1px solid #ffffff12;font-size:14.5px}
+.keys .k:first-of-type{border-top:0}
+.keys .k b{display:block;color:var(--bone)}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid #ffffff10;cursor:pointer}
+.ck input{width:22px;height:22px;flex:none;accent-color:var(--amber);margin-top:1px}
+.ck.done span{opacity:.55;text-decoration:line-through}
+.me-form label{display:block;font-size:14px;color:var(--sage);margin:12px 0 4px}
+.me-form input,.me-form select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:var(--r-sm);border:1px solid var(--moss2);background:#0f221c;color:var(--bone)}
+.me-hero{position:relative;background:radial-gradient(70% 60% at 50% 40%,#2f5a4c 0%,var(--moss) 70%);border-radius:var(--r-md);overflow:hidden;min-height:180px;margin:8px 0 12px;text-align:center}
+.me-hero img{display:block;width:100%;max-width:420px;margin:0 auto;aspect-ratio:auto}
+.me-hero .noimg{padding:40px 16px;color:var(--bone2)}
+.me-id{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.me-id h3{font-size:28px}
+.me-id span{color:var(--sage);font-size:14px}
+.me-eq{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #ffffff12}
+.me-eq em{font-style:normal;font-size:12.5px;color:var(--sage);width:74px;flex:none}
+.me-eq .nm2{flex:1;min-width:0;font-size:14.5px;line-height:1.25}
+.me-eq .nm2 span{display:block;font-size:12.5px;color:var(--bone2)}
+.whtt{font-size:14.5px;line-height:1.45;background:#0d1a16;border:1px solid #ffffff1a;border-radius:var(--r-sm);padding:10px 12px;margin:4px 0 12px}
+.whtt table{border-collapse:collapse;width:100%}
+.whtt td,.whtt th{padding:0;vertical-align:top;text-align:left;font-weight:400}
+.whtt th{text-align:right;padding-left:10px}
+.whtt b{font-size:16px}
+.whtt .q{color:#ffd100}.whtt .q0{color:#9d9d9d}.whtt .q1{color:#fff}.whtt .q2{color:var(--q2)}.whtt .q3{color:var(--q3)}.whtt .q4{color:var(--q4)}.whtt .q5{color:#ff8000}
+.whtt .whtt-extra{color:var(--bone2);font-size:13px}
+.whtt .indent,.whtt .whtt-indent{padding-left:10px}
+body:not([data-v="guide"]) header{padding:14px 0 0}
+body:not([data-v="guide"]) .ttl{font-size:28px}
+body:not([data-v="guide"]) .ttl small{font-size:15px;margin-top:2px}
+body:not([data-v="guide"]) .sub,body:not([data-v="guide"]) .claw{display:none}
+@media (min-width:600px){.ttl{font-size:56px}.ds .t{font-size:13px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header style="position:relative">
+    <svg class="claw" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#E3A535" stroke-width="7" stroke-linecap="round"><path d="M28 6 Q18 50 6 92"/><path d="M52 4 Q42 52 30 96"/><path d="M76 8 Q66 50 56 90"/></g></svg>
+    <button class="lvbtn" id="lvbtn" aria-label="Changer ton niveau">Niv. 50</button>
+    <h1 class="ttl">Carnet du chasseur<small>Maîtrise des bêtes · humain · travail du cuir</small></h1>
+    <p class="sub">Ton familier fait le gros du travail, toi tu tires de loin. Tout ce qu'il faut pour préparer ton chasseur, à jour du 7 décembre.</p>
+  </header>
+
+  <!-- ===================== GUIDE ===================== -->
+  <section class="view" id="v-guide" aria-label="Guide">
+    <div class="nerf" id="nerf"></div>
+    <div id="leaves"></div>
+    <details class="leaf"><summary><div class="st"><h3>Sources</h3><span>D'où viennent les infos, et leur date</span></div></summary>
+      <div class="leafbody"><ul class="src-list" id="sources"></ul></div></details>
+  </section>
+
+  <!-- ===================== ÉQUIPEMENT ===================== -->
+  <section class="view" id="v-gear" aria-label="Équipement">
+    <h2>Équipement pré-raid</h2>
+    <p class="mut small">Le meilleur équipement avant les raids, selon Method. Touche <b>+</b> pour l'ajouter à ta fiche, et un nom pour voir sa fiche Wowhead.</p>
+    <div class="prog" id="prog"></div>
+    <div class="seg" role="tablist">
+      <button role="tab" id="seg-list" aria-selected="true">Pré-BiS</button>
+      <button role="tab" id="seg-farm" aria-selected="false">Par donjon</button>
+      <button role="tab" id="seg-doll" aria-selected="false">Ma fiche <span class="cnt" id="cnt">0/16</span></button>
+    </div>
+    <div id="g-list"></div>
+    <div id="g-farm" hidden></div>
+    <div id="g-doll" hidden></div>
+  </section>
+
+  <!-- ===================== TALENTS ===================== -->
+  <section class="view" id="v-tal" aria-label="Talents">
+    <h2>Talents · 31 / 20 / 0</h2>
+    <p class="mut small">Le build de Method. Touche un talent pour lire ce qu'il fait.</p>
+    <div id="trees"></div>
+  </section>
+
+  <!-- ===================== MON PERSO ===================== -->
+  <section class="view" id="v-me" aria-label="Mon chasseur">
+    <h2>Mon chasseur</h2>
+    <div id="me"></div>
+  </section>
+
+  <footer><b>L'avoir comme une appli</b> : sur Android, menu ⋮ du navigateur puis « Ajouter à l'écran d'accueil ». Sur iPhone, bouton Partager puis « Sur l'écran d'accueil ». Une fois ouvert une première fois, il marche même avec une connexion faible. <br><button class="btn" id="installagain" style="margin-top:8px">Revoir comment l'installer</button><br><br>Guide perso, non officiel. Fiches : Wowhead WoW Forever (français).</footer>
+</div>
+
+<nav class="tabs" role="tablist" aria-label="Menus">
+  <button role="tab" data-v="guide" aria-selected="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3c6 3 9 9 6 18"/><path d="M5 3c4 1 11 6 14 13"/><path d="M3 19L20 5"/><path d="M17 4h3v3"/></svg>Guide</button>
+  <button role="tab" data-v="gear" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 3l4 2 4-2 4 3-2 5h-2v10H8V11H6L4 6z"/></svg>Équipement</button>
+  <button role="tab" data-v="me" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Mon perso</button>
+  <button role="tab" data-v="tal" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="4" r="2"/><circle cx="5" cy="13" r="2"/><circle cx="19" cy="13" r="2"/><circle cx="12" cy="20" r="2"/><path d="M12 6v12M10.5 5.5 6.3 11.4M13.5 5.5l4.2 5.9"/></svg>Talents</button>
+</nav>
+
+<div class="sheetbg" id="sheetbg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---------- outils ---------- */
+const WH = "https://www.wowhead.com/forever/fr/";
+const IC = n => "https://wow.zamimg.com/images/wow/icons/medium/" + n + ".jpg";
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const S = (id, n) => `<a class="wh" href="${WH}spell=${id}" target="_blank" rel="noopener">${n}</a>`;
+const Q = (id, n) => `<a class="wh" href="${WH}quest=${id}" target="_blank" rel="noopener">${n}</a>`;
+const I = (id, n, q) => `<a class="wh q${q||1}" href="${WH}item=${id}" target="_blank" rel="noopener">${n}</a>`;
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 1800); }
+
+/* ---------- GUIDE ---------- */
+const NERF = {
+  title: "Le nerf du 4 décembre",
+  rows: [
+    [S(1293241,"Invocation de faucon") + " : dégâts réduits (4 % de ta puissance d'attaque à distance au lieu de 5 %)", "−25 %"],
+    [S(3044,"Tir des arcanes") + ", tous les rangs (rang 8 : 196 au lieu de 280)", "−30 %"],
+    [S(1130,"Marque du chasseur") + " : 90 de puissance d'attaque à distance au rang max (au lieu de 143)", "−37 %"],
+    [S(1299346,"Aura de précision") + " : 90 au rang max (au lieu de 100)", "−10 %"],
+    [S(14295,"Salve") + " : a maintenant 30 s de recharge", "30 s"]
+  ],
+  ok: "Ton familier principal n'est pas touché. Wowhead a revérifié son guide Maîtrise des bêtes après le nerf : rotation et conseils restent valables. La spé reste très bonne en solo ; en donjon, les dégâts de zone vident vite la mana."
+};
+const PRIO = `<ol class="prio">
+<li>${S(1130,"Marque du chasseur")} toujours sur la cible.</li>
+<li>${S(425728,"Morsure de serpent")} sur les boss et les cibles qui vivent longtemps. Jamais sur un monstre qui meurt vite.</li>
+<li>${S(1293241,"Invocation de faucon")} : garde <b>2 faucons</b> actifs, sans relancer trop tôt.</li>
+<li>${S(3044,"Tir des arcanes")} quand tes 2 faucons sont déjà là (ils partagent la même recharge).</li>
+<li>${S(20900,"Visée")}, qui partage sa recharge avec ${S(2643,"Flèches multiples")}.</li>
+</ol>
+<p class="small mut">${S(75,"Tir automatique")} tourne en continu, même pendant tes autres sorts : laisse-le tirer.</p>`;
+
+const LEAVES = [
+  { icon:"ability_hunter_beasttaming", t:"L'essentiel", s:"Ce qui fait la Maîtrise des bêtes", h:`
+<ul>
+<li>Ton <b>familier</b> et tes <b>faucons</b> font une grosse part des dégâts. Toi, tu restes à distance.</li>
+<li>Le familier copie <b>100 % de tes chances de critique</b>, 30 % de ton armure, 10 % de ta puissance d'attaque, et gagne 2 points de vie par point d'Endurance.</li>
+<li>Ta grosse fenêtre de dégâts : ${S(19574,"Courroux bestial")} + ${S(3045,"Tir rapide")} + ton racial, toutes les 2 min.</li>
+<li>Le vrai défi de la spé : <b>ne pas tomber à court de mana</b>.</li>
+<li>La <b>zone morte</b> : entre 5 et 8 m de l'ennemi, tu ne peux ni tirer ni frapper au corps à corps. Recule ou avance.</li>
+</ul>`},
+  { icon:"inv_misc_bag_10", t:"Avant d'entrer en donjon", s:"La liste à cocher", id:"check"},
+  { icon:"ability_hunter_aimedshot", t:"Rotation", s:"Une cible, plusieurs cibles, ouverture", h:`
+<h3 style="margin-bottom:8px">Avant le combat</h3>
+<p>${S(1130,"Marque du chasseur")} sur la cible, familier nourri (content), ${S(1299346,"Aura de précision")} active.</p>
+<h3 style="margin:12px 0 8px">À l'engagement</h3>
+<p>Envoie le familier, puis ${S(19574,"Courroux bestial")} + ${S(3045,"Tir rapide")} + racial → ${S(20900,"Visée")} → ${S(1293241,"Faucon")} ou ${S(3044,"Tir des arcanes")} → ${S(2643,"Flèches multiples")}.</p>
+<h3 style="margin:12px 0 8px">Une cible : par ordre d'importance</h3>
+${PRIO}
+<h3 style="margin:12px 0 8px">Plusieurs cibles</h3>
+<ol class="prio">
+<li>${S(1130,"Marque")} sur la cible à tuer en priorité.</li>
+<li>${S(2643,"Flèches multiples")} (touche 3 cibles).</li>
+<li>${S(14317,"Piège explosif")} si ta mana le permet.</li>
+<li>${S(14295,"Salve")} jusqu'au bout de la canalisation. 30 s de recharge depuis le 4 déc.</li>
+</ol>`},
+  { icon:"inv_misc_food_64", t:"Mana", s:"Le point faible à surveiller", h:`
+<ul>
+<li>${S(19590,"Discipline bestiale")} (talent) : 50 % de ta récupération de mana continue pendant les sorts. Indispensable.</li>
+<li>Sur les monstres normaux, ton familier, tes faucons et le tir automatique suffisent. Arrête de lancer des sorts quand un monstre est presque mort.</li>
+<li>Pas de ${S(425728,"Morsure de serpent")} sur ce qui meurt vite : elle coûte plus qu'elle ne rapporte.</li>
+<li>Ta mana remonte pleinement après 5 s sans lancer de sort.</li>
+<li>Un peu d'Intelligence, d'Esprit ou de mana toutes les 5 s aide. L'ensemble de belluaire (4 pièces) rend aussi de la mana.</li>
+</ul>`},
+  { icon:"ability_hunter_pet_cat", t:"Ton familier : Ta'shkal", s:"Le tigre vert de Hyjal, et comment l'avoir", h:`
+<p>Ta'shkal est un <b>félin</b> secret découvert le 16 novembre : un tigre vert à rayures orange, avec une vitesse d'attaque de 1,0, la plus rapide du jeu. Le félin est justement la famille conseillée par Wowhead en donjon.</p>
+<div class="note"><b>Niveau 57 ou 58</b> : on ne peut pas apprivoiser une bête de plus haut niveau que soi. Vise le <b>58</b> pour être tranquille.</div>
+<ol class="prio">
+<li>Va au <b>mont Hyjal</b>, à Felblood Scar, au sud de la zone (vers 43-48, 75-82).</li>
+<li>Cherche une <b>figurine de félin corrompue</b> (Corrupted Cat Figurine) dans les mares de gangrène, souvent à moitié enterrée près des cristaux blancs. Elle est difficile à voir : active l'option « touche d'interaction » dans les commandes.</li>
+<li>Prends-en plusieurs : la figurine peut être consommée sans que le tigre apparaisse.</li>
+<li>Range ton familier à l'étable pour libérer une place.</li>
+<li>Porte la figurine à la <b>lanterne</b> (Lonely Lantern), sur la colline au-dessus de Mourning's Rest (vers 26-27, 63-65). Le tigre apparaît tout de suite : sois prêt.</li>
+<li>Pose un ${S(14311,"Piège givrant")}, attire-le dedans, puis lance ${S(1515,"Apprivoise une bête")}. Personne ne doit le frapper pendant qu'il est gelé.</li>
+</ol>
+<p class="small mut">Évite d'utiliser la lanterne juste après un autre chasseur : des joueurs signalent des échecs. Une fois apprivoisé, il s'appelle « Cat » : renomme-le.</p>
+<h3 style="margin:12px 0 8px">Après l'apprivoisement</h3>
+<ul>
+<li>Il arrive avec Rôder et Dérobade, mais <b>sans Griffe ni Morsure</b> : il faudra les lui apprendre (voir ci-dessous).</li>
+<li>Les dégâts des familiers sont égalisés : sa vitesse ne lui donne pas plus de dégâts, mais il reste un excellent félin.</li>
+<li>Nourris-le pour qu'il soit content (icône verte) : il fait alors tous ses dégâts et gagne en loyauté. Il perd de sa bonne humeur s'il meurt ou si tu le renvoies.</li>
+<li>Méthode de Method : mets-le en <b>passif</b> et contrôle-le toi-même : attaque sur Maj + molette haut, suivre sur Maj + molette bas.</li>
+</ul>
+<h3 style="margin:14px 0 8px">Ses techniques au niveau 60</h3>
+<p class="small mut">Ton familier peut avoir 300 points de dressage au niveau 60 (loyauté maximale) et 4 techniques sur sa barre.</p>
+<dl class="kv">
+<dt>Barre</dt><dd>${S(3009,"Griffe")} rang 8 · 25 pts<span class="alt">La plus importante : elle dépense sa focalisation en continu. Automatique.</span></dd>
+<dt></dt><dd>${S(17261,"Morsure")} rang 8 · 25 pts<span class="alt">Gros coup toutes les 10 s. Automatique.</span></dd>
+<dt></dt><dd>${S(14921,"Grondement")} rang 7 · gratuit<span class="alt">Automatique en solo. <b>Désactivé en donjon</b>, sinon il vole l'aggro du tank.</span></dd>
+<dt></dt><dd>${S(23110,"Célérité")} rang 3 · 25 pts<span class="alt">+80 % de vitesse pour rejoindre vite sa cible.</span></dd>
+<dt>Déjà appris</dt><dd>Rôder rang 3 et ${S(16698,"Dérobade")} rang 6 · 43 pts<span class="alt">Il les a en arrivant. Laisse-les hors de la barre.</span></dd>
+<dt>Passif</dt><dd>${S(24632,"Armure naturelle")} rang 10 · 150 pts<span class="alt">+1 000 d'armure. Les familiers encaissent moins bien depuis la hausse des dégâts des monstres du 1er déc.</span></dd>
+</dl>
+<h3 style="margin:12px 0 8px">Où apprendre les rangs max</h3>
+<p class="small mut">Apprivoise la bête, fais-lui utiliser sa technique en combat jusqu'à ce que tu l'apprennes, puis libère-la et reprends Ta'shkal à l'étable. Ton chasseur doit avoir au moins le niveau de la bête.</p>
+<dl class="kv">
+<dt>Griffe 8</dt><dd>Ursius (ours, niv. 56), Elder Shardtooth (ours, 57-58) ou Winterspring Screecher (oiseau de proie, 57-59)<span class="alt">Berceau-de-l'Hiver. Aucun félin ne l'enseigne.</span></dd>
+<dt>Morsure 8</dt><dd>Ghostfang Alpha (loup, 56-57) ou Old Rusthowl (loup, 57-58)<span class="alt">Mont Hyjal, la zone de Ta'shkal : faites tout d'un coup.</span></dd>
+<dt>Célérité 3</dt><dd>Rak'Shiri (félin, 57) ou Frostsaber Huntress (félin, 58-59)<span class="alt">Berceau-de-l'Hiver.</span></dd>
+</dl>
+<div class="note">Total : environ <b>268 points sur 300</b>. Avec les 32 restants, tu peux prendre plus tard une résistance si un boss l'exige, par exemple au feu pour Onyxia. Vérifie les coûts dans la fenêtre de dressage : ils peuvent varier légèrement.</div>
+<p class="small mut">Contre les ennemis très protégés, le haut-trotteur et son ${S(1265899,"Nuage de poussière")} réduit l'armure de la cible.</p>`},
+  { icon:"ability_rogue_feigndeath", t:"Si ça tourne mal", s:"Sortir d'une situation dangereuse", h:`
+<ul>
+<li>${S(5384,"Feindre la mort")} : tout le monde t'oublie. Le meilleur bouton d'urgence.</li>
+<li>${S(19577,"Intimidation")} : étourdit et renvoie l'aggro sur ton familier.</li>
+<li>${S(13809,"Piège de givre")}, ${S(1310180,"Coupure d'ailes")}, ${S(5116,"Trait de choc")}, ${S(14272,"Désengagement")} pour garder les monstres loin de toi.</li>
+<li>Dans Forever, les pièges se posent <b>en plein combat</b>. Ils partagent une seule recharge : garde-les plutôt pour te défendre. Attention à l'aggro avec ${S(14317,"Piège explosif")} et ${S(14304,"Piège d'Immolation")}.</li>
+</ul>`},
+  { icon:"spell_holy_blessingofagility", t:"Caractéristiques", s:"Quoi chercher sur l'équipement", h:`
+<p><b>Selon Method</b> : Agilité = Intelligence (une fois ${S(1223984,"Visée minutieuse")} pris) &gt; Force.</p>
+<p><b>Selon Wowhead</b>, en comptant les bonus en % :</p>
+<ol class="prio">
+<li>Toucher jusqu'à <b>8 %</b></li><li>Critique</li><li>Hâte</li><li>Agilité</li><li>Intelligence</li><li>Puissance d'attaque</li>
+</ol>
+<div class="note">Les deux se rejoignent : <b>atteins 8 % de toucher</b>, puis prends le plus d'Agilité et de critique possible. Ta fiche (onglet Équipement) compte ton toucher pour toi. Le critique est doublement bon : ton familier en hérite en entier.</div>`},
+  { icon:"inv_enchant_shardbrilliantsmall", t:"Enchantements et consommables", s:"Le meilleur, et une option moins chère", id:"ench"},
+  { icon:"inv_misc_head_human_01", t:"Ton humain et tes métiers", s:"Ce que t'apportent ta race et le cuir", h:`
+<ul>
+<li>${S(20597,"Impitoyabilité")} : +1 % de critique en permanence, que ton familier reçoit aussi.</li>
+<li>${S(20598,"L'esprit humain")} : +10 % d'Esprit, donc un peu plus de mana pendant les combats grâce à ${S(19590,"Discipline bestiale")}.</li>
+</ul>
+<p class="small mut">Method classe l'humain juste derrière l'elfe de la nuit, avec environ 15 DPS d'écart entre la meilleure et la moins bonne race.</p>
+<p><b>${S(2108,"Travail du cuir")} + ${S(8613,"Dépeçage")}</b> : le meilleur duo en PvE d'après Method et Wowhead. Tu fabriques 4 pièces optimales (tête, torse, mains, jambes) et une cape de rechange. Vise 300 en Travail du cuir. L'onglet Équipement, vue « Par donjon », indique où trouver chaque patron.</p>`},
+  { icon:"inv_misc_note_01", t:"Macros", s:"À copier dans le jeu (/macro)", h:`
+<p class="small">Tir automatique sans interruption en changeant de cible :</p>
+<div class="macro">#showtooltip Tir automatique
+/cleartarget [dead]
+/targetenemy [noharm]
+/cast !Tir automatique<button class="copy">Copier</button></div>
+<p class="small">Marquer la cible et envoyer le familier dessus :</p>
+<div class="macro">#showtooltip Marque du chasseur
+/petattack
+/cast Marque du chasseur<button class="copy">Copier</button></div>
+<p class="small">Corps à corps en une touche, si un monstre te colle :</p>
+<div class="macro">#showtooltip
+/startattack
+/cast Morsure de la mangouste
+/cast Attaque du raptor<button class="copy">Copier</button></div>`},
+  { icon:"inv_ammo_arrow_02", t:"Munitions et carquois", s:"Une grosse part de tes dégâts", h:`
+<p>Tes deux armes à distance du pré-BiS tirent des <b>flèches</b> : Sanguinaire est une arbalète, Riphook un arc. Le carquois augmente ta vitesse de tir : c'est un des gains les plus simples pour un chasseur.</p>
+<h3 style="margin:10px 0 8px">Flèches</h3>
+<dl class="kv">
+<dt>Niv. 54</dt><dd>${I(12654,"Doomshot",3)} · +20 DPS<span class="alt">Pic Rochenoire inférieur, sur Vosh'gajin (85 %), le boss qui donne aussi Riphook. Lié quand ramassé : prends-en à chaque passage.</span></dd>
+<dt>Niv. 52</dt><dd>${I(18042,"Flèches à pointe de thorium",2)} · +17,5 DPS<span class="alt">À Forgefer, l'artilleur Sheldonore les échange contre des ${I(15997,"Obus en thorium",2)} (fabriqués par les ingénieurs, à l'hôtel des ventes).</span></dd>
+<dt>Niv. 51</dt><dd>${I(19316,"Flèche de glace",2)} · +16,5 DPS<span class="alt">Vallée d'Alterac, Honoré avec la garde Foudrepique.</span></dd>
+<dt>Niv. 60</dt><dd>Swiftfeather Arrow · +24,5 DPS<span class="alt">Ingénierie 300, à l'ouverture des raids. Échangeable : à surveiller à l'hôtel des ventes.</span></dd>
+</dl>
+<h3 style="margin:12px 0 8px">Carquois</h3>
+<dl class="kv">
+<dt>Niv. 40</dt><dd>${I(8217,"Carquois de tir rapide",2)} · +13 % de vitesse de tir<span class="alt">Fabriqué en Travail du cuir : tu peux te le faire.</span></dd>
+<dt>Niv. 55</dt><dd>${I(19319,"Carquois en cuir de harpie",3)} · +15 %<span class="alt">Vallée d'Alterac, Révéré avec la garde Foudrepique. Le meilleur avant les raids.</span></dd>
+</dl>
+<p class="small mut">Garde toujours 2 ou 3 piles de 200 flèches sur toi.</p>`}
+];
+
+const CHECK = [
+ "Munitions : 2 ou 3 piles de flèches dans le carquois",
+ "Nourriture pour Ta'shkal (viande ou poisson)",
+ "Familier content (icône verte)",
+ "Grondement du familier désactivé (il y a un tank)",
+ "Flacon, élixir et repas (+40 PA)",
+ "Potions de soins et de mana",
+ "Équipement réparé, sacs vidés",
+ "Clé du donjon si besoin (voir Équipement, Par donjon)",
+ "Aspect du faucon actif, macros Marque et Tir automatique prêtes"
+];
+let checks = store.get("bm-check", {});
+function checkHTML(){
+  return `<p class="small mut">Coche au fur et à mesure. Le bouton remet tout à zéro avant la sortie suivante.</p>` +
+    CHECK.map((c, i) => `<label class="ck${checks[i]?" done":""}"><input type="checkbox" data-ck="${i}"${checks[i]?" checked":""}><span>${c}</span></label>`).join("") +
+    `<div class="btnrow" style="margin:10px 0 0"><button class="btn" id="ckreset">Tout décocher</button></div>`;
+}
+function bindChecks(){
+  document.querySelectorAll("input[data-ck]").forEach(c => c.addEventListener("change", () => {
+    const i = c.dataset.ck; if (c.checked) checks[i] = 1; else delete checks[i];
+    store.set("bm-check", checks); c.closest(".ck").classList.toggle("done", c.checked);
+  }));
+  const r = $("#ckreset"); if (r) r.addEventListener("click", () => {
+    checks = {}; store.set("bm-check", checks);
+    document.querySelectorAll("input[data-ck]").forEach(c => { c.checked = false; c.closest(".ck").classList.remove("done"); });
+  });
+}
+
+const ENCH = [
+  ["Arme 2M", S(27837,"Agilité +25"), "ou "+S(23800,"Agilité +15")+" (1 main)"],
+  ["À distance", I(279272,"Lunettes SUR-T",3)+" (+2 % critique)", "ou "+I(18283,"Hyperviseur Biznicks",3)+" (+3 % toucher)"],
+  ["Tête", I(11647,"Arcanum inf. de voracité",2)+" (+8 Agi)", ""],
+  ["Jambes", I(11647,"Arcanum inf. de voracité",2)+" (+8 Agi)", ""],
+  ["Dos", S(1219587,"Cape : Agilité"), "ou "+S(25084,"Discrétion")+" (moins de menace)"],
+  ["Torse", S(20025,"Caract. supérieures")+" (+4)", "ou "+S(13941,"Caractéristiques")+" (+3)"],
+  ["Poignets", S(1248599,"Agilité excellente"), "ou "+S(1248500,"Agilité supérieure")],
+  ["Mains", S(25080,"Agilité excellente"), "ou "+S(13815,"Agilité")+" (+7)"],
+  ["Pieds", S(13890,"Vitesse mineure"), "ou "+S(20023,"Agilité supérieure")+" (+7)"],
+  ["Cou", S(1249059,"Collier : Agilité"), ""]
+];
+const CONSO = [
+  ["Flacon", I(274274,"Flacon d'agression naturelle",2), "ou "+I(274273,"de justesse naturelle",2)+". Bonus seulement à Hyjal et dans les Profondeurs des Saisons"],
+  ["Élixir", I(250328,"Élixir de ruse",1)+" (+25 Agi et Int)", "ou "+I(13452,"Élixir de la Mangouste",1)],
+  ["Repas", I(13932,"Saumon solécaille poché",1)+" (+40 PA)", "ou "+I(13934,"Steak de barracuda",1)],
+  ["Potion", I(250943,"Potion de frénésie majeure",1)+" (+80 PA, 30 s)", "ou "+I(250955,"Potion de tueur de bêtes",1)]
+];
+
+const SOURCES = [
+  '<a class="wh" href="https://www.method.gg/wow-forever/class-guides/beast-mastery-hunter" target="_blank" rel="noopener">Method</a> (Vareion) : talents, rotation, pré-BiS, enchantements, macros. Mis à jour le 29 nov., avant le nerf.',
+  '<a class="wh" href="https://www.wowhead.com/forever/guide/classes/hunter/beast-mastery/overview-pve-dps" target="_blank" rel="noopener">Wowhead</a> (Docoda) : rotation, caractéristiques, familiers. Mis à jour le 4 déc. et revérifié après le nerf.',
+  '<a class="wh" href="https://worldofwarcraft.blizzard.com/en-us/news/24315281" target="_blank" rel="noopener">Blizzard</a> : correctifs du 4 décembre (nerf du chasseur).',
+  '<a class="wh" href="https://talentsforever.com/hunter" target="_blank" rel="noopener">talentsforever</a> : arbres de talents du jeu avec les correctifs du 4 déc. (données du 5 déc.).',
+  '<a class="wh" href="https://www.zockify.com/forever/hunter/talents/" target="_blank" rel="noopener">Zockify</a> : textes français des talents.',
+  '<a class="wh" href="https://www.wow-petopia.com/forever/abilities.php" target="_blank" rel="noopener">Petopia</a>, <a class="wh" href="https://wow.gg/guides/wow-forever-tashkal-hunter-pet" target="_blank" rel="noopener">wow.gg</a> et <a class="wh" href="https://expcarry.com/wow-forever-tashkal-hunter-pet" target="_blank" rel="noopener">ExpCarry</a> : techniques du familier et Ta\'shkal.',
+  '<a class="wh" href="https://gamertagmythras.com/blog/world-of-warcraft/wow-forever-ammo-guide" target="_blank" rel="noopener">Guide des munitions</a> (6 déc.), <a class="wh" href="https://mobalytics.gg/wow-forever/guides/tarnished-undermine-real" target="_blank" rel="noopener">Mobalytics</a> (Tarnished Undermine Real, 30 nov.) et <a class="wh" href="https://bald.gg/wow-forever/blog/wow-forever-attunements" target="_blank" rel="noopener">bald.gg</a> (clés, 6 déc.).',
+  '<a class="wh" href="https://timesaver.gg/blog/wow-forever-hunter-nerf" target="_blank" rel="noopener">timesaver</a> et le <a class="wh" href="https://us.forums.blizzard.com/en/wow/t/so-ive-played-all-3-hunter-specs-since-the-nerf/2440801" target="_blank" rel="noopener">forum Blizzard</a> : retours de joueurs après le nerf (5 et 6 déc.).'
+];
+
+function renderGuide(){
+  $("#nerf").innerHTML = `<h3>${NERF.title}</h3>` + NERF.rows.map(r => `<div class="row"><div class="what">${r[0]}</div><div class="delta">${r[1]}</div></div>`).join("") + `<p class="ok">${NERF.ok}</p>`;
+  const kv = rows => `<dl class="kv">` + rows.map(r => `<dt>${r[0]}</dt><dd>${r[1]}${r[2]?`<span class="alt">${r[2]}</span>`:""}</dd>`).join("") + `</dl>`;
+  $("#leaves").innerHTML = LEAVES.map((L, i) => {
+    const body = L.id === "check" ? checkHTML() : L.id === "ench" ? `<h3 style="margin-bottom:8px">Enchantements</h3>${kv(ENCH)}<h3 style="margin:12px 0 8px">Consommables</h3>${kv(CONSO)}` : L.h;
+    return `<details class="leaf"${i===0?" open":""}><summary><img src="${IC(L.icon)}" alt="" loading="lazy"><div class="st"><h3>${L.t}</h3><span>${L.s}</span></div></summary><div class="leafbody">${body}</div></details>`;
+  }).join("");
+  $("#sources").innerHTML = SOURCES.map(s => `<li>${s}</li>`).join("");
+  bindChecks();
+  document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", e => {
+    const txt = b.parentElement.firstChild.textContent;
+    const done = () => toast("Macro copiée");
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, () => toast("Copie impossible : sélectionne le texte"));
+    else toast("Copie impossible : sélectionne le texte");
+  }));
+}
+
+/* ---------- ÉQUIPEMENT ----------
+   st : agi, int, sta, str, spi, ap, hit, crit, mp5, arm ; dps pour les armes ; fx : effets à part */
+const SLOTS = [
+  ["head","Tête"],["neck","Cou"],["shoulder","Épaules"],["back","Dos"],["chest","Torse"],["wrist","Poignets"],
+  ["hands","Mains"],["waist","Taille"],["legs","Jambes"],["feet","Pieds"],["weapon","Arme"],["ranged","À distance"],
+  ["ring","Bagues"],["trinket","Bijoux"]
+];
+const ITEMS = [
+ {id:252605,s:"head",o:1,g:"cuir",rl:56,q:4,ic:"inv_helmet_09",n:"Heaume en écailles de dragon noir",src:"Tu le fabriques : Travail du cuir 300. Patron sur les assassins Blackhand (Pic Rochenoire).",st:{agi:21,int:38,crit:1,arm:319}},
+ {id:18421,s:"head",g:"quest",q:3,ic:"inv_helmet_19",n:"Backwood Helm",src:"Hache-Tripes : quête "+Q(7462,"Le trésor des Shen'dralar")+".",st:{agi:19,sta:13,int:10,spi:10,crit:1,arm:301}},
+ {id:15411,s:"neck",o:1,g:"quest",q:3,ic:"inv_jewelry_talisman_07",n:"Mark of Fordring",src:"Quête "+Q(5944,"En rêves")+", fin de la chaîne de Tirion Fordring (Maleterres de l'Ouest).",st:{crit:1,ap:26}},
+ {id:19538,s:"neck",g:"rep",rl:58,q:3,ic:"inv_jewelry_necklace_13",n:"Médaillon de sentinelle",src:"Goulet des Chanteguerre : sentinelles d'Aile-argent, Honoré.",st:{agi:15,sta:10}},
+ {id:18742,s:"shoulder",o:1,g:"strat",rl:55,q:3,ic:"inv_shoulder_14",n:"Stratholme Militia Shoulderguard",src:"Stratholme, ou hôtel des ventes (lié quand équipé).",st:{agi:22,sta:9,int:6,arm:266}},
+ {id:18686,s:"shoulder",g:"scholo",rl:57,q:3,ic:"inv_shoulder_03",n:"Bone Golem Shoulders",src:"Scholomance : Cliquettripes.",st:{agi:19,sta:9,int:12,arm:274}},
+ {id:13340,s:"back",o:1,g:"strat",rl:58,q:3,ic:"inv_misc_cape_20",n:"Cape of the Black Baron",src:"Stratholme : Baron Rivendare.",st:{agi:15,ap:20,arm:45}},
+ {id:18511,s:"back",g:"cuir",rl:57,q:4,ic:"inv_misc_cape_20",n:"Cape changeante",src:"Tu la fabriques : Travail du cuir 300. Patron dans la réserve de Knot Thimblejack (Hache-Tripes Nord).",st:{agi:17,sta:8,arm:48},fx:"+1 % d'esquive"},
+ {id:252483,s:"chest",o:1,g:"cuir",rl:56,q:4,ic:"inv_chest_leather_08",n:"Armure de l'aube",src:"Tu la fabriques : Travail du cuir 300. Patron sur les ogres-mages Gordok (Hache-Tripes Nord).",st:{agi:37,hit:1,crit:1,arm:187}},
+ {id:22060,s:"chest",g:"quest",q:4,ic:"inv_chest_chain_03",n:"Tunique de belluaire",src:"Ensemble T0.5, partie 4 de la chaîne de quêtes.",st:{agi:25,sta:16,int:13,crit:1,arm:387},fx:"+10 % d'armure pour ton familier",set:"bm"},
+ {id:22011,s:"wrist",o:1,g:"quest",rl:58,q:3,ic:"inv_bracer_17",n:"Manchettes de belluaire",src:"Quête de chasseur « An Earnest Proposition » à Forgefer (niveau 58), début de l'ensemble T0.5. Il faut rendre les "+I(16681,"Manchettes de bestiaire",3)+" (ensemble T0) : butin aléatoire, lié quand équipé, donc aussi à l'hôtel des ventes.",st:{agi:16,sta:7,int:5,arm:167},set:"bm"},
+ {id:18375,s:"wrist",g:"dmw",rl:57,q:3,ic:"inv_bracer_07",n:"Bracers of the Eclipse",src:"Hache-Tripes Ouest : Prince Tortheldrin.",st:{agi:10,sta:9,ap:24,arm:76}},
+ {id:15063,s:"hands",o:1,g:"cuir",rl:53,q:3,ic:"inv_gauntlets_26",n:"Gantelets diablosaures",src:"Tu les fabriques : Travail du cuir 265. Patron vendu par Nergal (Refuge de Marshal, Un'Goro), en stock limité.",st:{sta:9,crit:1,ap:28,arm:103},set:"devil"},
+ {id:18349,s:"hands",g:"dmw",rl:56,q:3,ic:"inv_gauntlets_12",n:"Gauntlets of Accuracy",src:"Hache-Tripes Ouest : Illyanna Ravenoak.",st:{agi:15,spi:13,hit:1,arm:225}},
+ {id:22232,s:"waist",o:1,g:"lbrs",rl:56,q:3,ic:"inv_belt_18",n:"Marksman's Girdle",src:"Pic Rochenoire inférieur : Urok Hurleruine.",st:{agi:21,mp5:2,hit:1,arm:202}},
+ {id:272397,s:"waist",g:"rep",rl:60,q:4,ic:"inv_belt_25",n:"Ceinture de forestier",src:"100 Tarnished Undermine Real (monnaie). Chasseur, niveau 60.",st:{agi:24,sta:11,int:14,arm:217}},
+ {id:15062,s:"legs",o:1,g:"cuir",rl:55,q:3,ic:"inv_pants_wolf",n:"Jambières diablosaures",src:"Tu les fabriques : Travail du cuir 290. Patron en butin aléatoire dans le cratère d'Un'Goro.",st:{sta:12,crit:1,ap:46,arm:148},set:"devil"},
+ {id:12963,s:"legs",g:"ubrs",rl:58,q:3,ic:"inv_pants_06",n:"Blademaster Leggings",src:"Pic Rochenoire supérieur : La Bête.",st:{hit:1,crit:1,ap:24,arm:154},fx:"+2 % d'esquive"},
+ {id:13967,s:"feet",o:1,g:"scholo",rl:56,q:3,ic:"inv_boots_plate_04",n:"Windreaver Greaves",src:"Scholomance : Kirtonos le Héraut.",st:{agi:20,int:4,hit:1,arm:247}},
+ {id:16711,s:"feet",g:"scholo",rl:54,q:3,ic:"inv_boots_08",n:"Bottes Sombreruse",src:"Scholomance : Cliquettripes.",st:{agi:21,sta:9,hit:0.3,arm:115}},
+ {id:22314,s:"weapon",o:1,g:"dme",rl:56,q:3,ic:"inv_spear_06",n:"Huntsman's Harpoon",src:"Hache-Tripes Est : Isalien.",st:{agi:30},dps:"52,2 DPS · arme d'hast 2M",fx:"+36 PA contre les bêtes"},
+ {id:250619,s:"weapon",x:"Réservé aux forgerons",rl:58,q:3,ic:"inv_spear_05",n:"Glaive en légionite",src:"Forge. Lié quand ramassé : seul le forgeron qui le fabrique peut le porter.",st:{agi:16,hit:1,ap:54},dps:"53,9 DPS · arme d'hast 2M"},
+ {id:19107,s:"ranged",o:1,g:"world",q:3,ic:"inv_weapon_crossbow_07",n:"Sanguinaire",src:"Butin aléatoire dans le monde, ou hôtel des ventes.",st:{agi:7,str:8},dps:"32,3 DPS · arbalète"},
+ {id:12653,s:"ranged",g:"lbrs",rl:54,q:3,ic:"inv_weapon_bow_08",n:"Riphook",src:"Pic Rochenoire inférieur : Chasseresse des ombres Vosh'gajin.",st:{ap:22},dps:"30,2 DPS · arc"},
+ {id:272408,s:"ring",o:1,g:"rep",rl:60,q:3,ic:"inv_jewelry_ring_01",n:"Chevalière de coupe-gorge",src:"75 Tarnished Undermine Real (monnaie). Niveau 60.",st:{agi:14,sta:8,hit:1}},
+ {id:19325,s:"ring",o:1,g:"rep",rl:55,q:4,ic:"inv_jewelry_ring_35",n:"Anneau de Don Julio",src:"Vallée d'Alterac : Exalté avec la garde Foudrepique, + 75 po.",st:{sta:10,hit:1,crit:1,ap:14}},
+ {id:18500,s:"ring",g:"dmn",rl:56,q:3,ic:"inv_jewelry_ring_13",n:"Tarnished Elven Ring",src:"Hache-Tripes Nord : coffre du tribut.",st:{agi:10,hit:1}},
+ {id:17713,s:"ring",g:"mara",rl:49,q:3,ic:"inv_jewelry_ring_17",n:"Blackstone Ring",src:"Maraudon : Princesse Theradras. Accessible dès maintenant.",st:{sta:6,hit:1,ap:20}},
+ {id:13965,s:"trinket",o:1,g:"ubrs",q:3,ic:"inv_misc_armorkit_09",n:"Blackhand's Breadth",src:"Pic Rochenoire supérieur : quête "+Q(5102,"La reddition du général Drakkisath")+".",st:{crit:1},fx:"Utiliser : +5 % de critique contre ta cible pendant 20 s (5 min)"},
+ {id:22321,s:"trinket",o:1,g:"lbrs",rl:56,q:3,ic:"inv_misc_gem_bloodstone_01",n:"Heart of Wyrmthalak",src:"Pic Rochenoire inférieur : Seigneur Wyrmthalak.",st:{},fx:"Tes attaques peuvent infliger 112 à 168 points de dégâts de feu"},
+ {id:260205,s:"trinket",g:"quest",q:2,ic:"inv_misc_stonetablet_10",n:"Tablette de recherches de Bien-né",src:"Quête "+Q(89053,"Votre récompense finale")+".",st:{},fx:"Tes coups peuvent infliger 69 à 81 points de dégâts des arcanes"},
+ {id:280071,s:"trinket",g:"bmh",rl:56,q:3,ic:"inv_misc_qirajicrystal_02",n:"Flamebreak Talisman",src:"Blackmaw Hold : Esprit délié.",st:{},fx:"Utiliser : +33 Agilité pendant 30 s, le double près d'un élémentaire (5 min)"}
+];
+const NOTES = {
+  ring:"Deux bagues : touche + sur deux d'entre elles. La Chevalière et l'Anneau de Don Julio sont les meilleures.",
+  trinket:"Deux bijoux. Method cite aussi le Sceau royal d'Eldre'Thalas, bon contre les démons.",
+  neck:"Horde : le Médaillon d'éclaireur (voltigeurs Chanteguerre) est le même collier.",
+  head:"Ton travail du cuir te donne 4 pièces optimales (tête, torse, mains, jambes) et une cape de rechange. Vise 300 en Travail du cuir : il faut d'abord trouver les patrons, indiqués sur chaque pièce.",
+  weapon:"Le Glaive en légionite reste le meilleur sur le papier, mais il est fabriqué en Forge et lié quand ramassé : sans être forgeron, tu ne peux pas le porter. Le Huntsman's Harpoon d'Isalien devient donc ton optimal.",
+  wrist:"Belluaire = ensemble T0.5 : on améliore les pièces de l'ensemble Traqueur de bêtes (T0) par une chaîne de quêtes."
+};
+const GROUPS = [
+ ["cuir","Ton travail du cuir","","Les patrons : Un'Goro, Pic Rochenoire, Hache-Tripes Nord"],
+ ["mara","Maraudon","41-50","Désolace · faisable dès maintenant"],
+ ["dme","Hache-Tripes Est","52-60","Féralas"],
+ ["dmw","Hache-Tripes Ouest","54-60","Féralas"],
+ ["dmn","Hache-Tripes Nord","54-60","Féralas"],
+ ["lbrs","Pic Rochenoire inférieur","54-60","Mont Rochenoire"],
+ ["ubrs","Pic Rochenoire supérieur","54-60","Mont Rochenoire · Sceau de l'ascension requis"],
+ ["scholo","Scholomance","54-60","Maleterres de l'Ouest, Caer Darrow"],
+ ["strat","Stratholme","54-60","Maleterres de l'Est"],
+ ["bmh","Blackmaw Hold","55-60","Azshara (portail sur la carte du Berceau-de-l'Hiver)"],
+ ["quest","Quêtes","",""],
+ ["rep","Réputation et monnaie","","Champs de bataille, et la monnaie Tarnished Undermine Real"],
+ ["world","Hôtel des ventes","","Butin aléatoire dans le monde"]
+];
+const GNOTES = {
+ rep:"La Tarnished Undermine Real tombe des boss des donjons de fin de jeu (à partir du niveau 55) : 1 par boss, 3 sur le dernier boss, une fois par jour pour chaque boss. Elle se dépense chez Pix Xizzix, à Baie-du-Butin (28, 76). Chevalière : 75. Ceinture : 100.",
+ lbrs:"Vosh'gajin donne aussi les Doomshot, les meilleures flèches avant les raids."
+};
+const KEYS = [
+ ["Hache-Tripes : clé en croissant","Sur Pusillin, dans Hache-Tripes Est (100 %). Fais l'Est en premier : la clé ouvre l'Ouest et le Nord."],
+ ["Pic Rochenoire supérieur : Sceau de l'ascension","Dans le Pic inférieur, récupère les gemmes d'Omokk, de Voone et de Wyrmthalak, et un sceau sans ornement sur les monstres. Vaelan, à l'intérieur, te donne la suite. Il faut ensuite forger le sceau au Wyrmbog (marécage d'Âprefange) en battant Emberstrife. Un seul joueur du groupe a besoin du sceau."],
+ ["Scholomance : clé squelette","Longue chaîne qui part de Hurlevent et passe par le camp de Chillwind. Pas obligatoire si quelqu'un du groupe peut ouvrir la grille (voleur, charge d'ingénieur) ou est déjà à l'intérieur."],
+ ["Stratholme : clé de la ville","Sur le magistrat Barthilas. Elle n'ouvre que l'entrée de service (côté mort-vivant)."],
+ ["Blackmaw Hold","Pas de clé."]
+];
+let got = store.get("bm-got", {});
+let LV = store.get("bm-lv", 50);
+const BYID = Object.fromEntries(ITEMS.map(x => [x.id, x]));
+// la fiche : 16 emplacements
+const DOLL_L = [["head","Tête"],["neck","Cou"],["shoulder","Épaules"],["back","Dos"],["chest","Torse"],["wrist","Poignets"]];
+const DOLL_R = [["hands","Mains"],["waist","Taille"],["legs","Jambes"],["feet","Pieds"],["ring1","Bague"],["ring2","Bague"],["trinket1","Bijou"],["trinket2","Bijou"]];
+const DOLL_W = [["weapon","Arme"],["ranged","À distance"]];
+let fiche = store.get("bm-fiche", {});
+for (const k in fiche) if (!BYID[fiche[k]]) delete fiche[k];
+
+const STATN = {agi:"Agi",int:"Int",sta:"End",str:"For",spi:"Esp",ap:"PA",hit:"Toucher",crit:"Crit",mp5:"Mana/5 s",arm:"Armure"};
+function chips(it){
+  const st = it.st, out = [];
+  if (it.rl) out.push(`<span class="chip lv${it.rl > LV ? " far" : ""}">Niv. ${it.rl}${it.rl > LV ? " · dans " + (it.rl - LV) + " niv." : ""}</span>`);
+  if (got[it.id]) out.push(`<span class="chip ok">Obtenu</span>`);
+  if (it.dps) out.push(`<span class="chip k">${it.dps}</span>`);
+  for (const k of ["agi","int","sta","str","spi","ap"]) if (st[k]) out.push(`<span class="chip${k==="agi"?" k":""}">+${st[k]} ${STATN[k]}</span>`);
+  for (const k of ["hit","crit"]) if (st[k]) out.push(`<span class="chip k">+${String(st[k]).replace(".",",")} % ${STATN[k]}</span>`);
+  if (st.mp5) out.push(`<span class="chip">+${st.mp5} ${STATN.mp5}</span>`);
+  return `<div class="chips">${out.join("")}</div>` + (it.fx ? `<div class="fx">${it.fx}</div>` : "");
+}
+const SLOTN = Object.fromEntries(SLOTS);
+
+function renderFarm(){
+  let h = `<p class="mut small">Où aller chercher chaque objet. Coche ce que tu as déjà : la liste Pré-BiS le montrera aussi.</p>`;
+  h += `<details class="keys"><summary style="cursor:pointer;list-style:none"><h3 style="display:inline">Clés à obtenir</h3> <span class="small mut">· toucher pour ouvrir</span></summary>` + KEYS.map(k => `<div class="k"><b>${k[0]}</b>${k[1]}</div>`).join("") + `</details>`;
+  for (const [g, name, lv, where] of GROUPS){
+    const list = ITEMS.filter(x => x.g === g); if (!list.length) continue;
+    const n = list.filter(x => got[x.id]).length;
+    const min = lv ? parseInt(lv) : 0, max = lv ? parseInt(lv.split("-")[1]) : 0;
+    const badge = !min ? "" : LV < min ? `<span class="when">au niveau ${min}</span>` : LV <= max ? `<span class="now">à ton niveau</span>` : "";
+    h += `<div class="farm${min && LV < min ? " far" : ""}"><h3><span>${name}${badge}</span><small>${lv?"Niv. "+lv+" · ":""}${n}/${list.length}</small></h3>${where?`<div class="where">${where}</div>`:""}`;
+    for (const it of list){
+      h += `<div class="fr${got[it.id]?" done":""}"><img src="${IC(it.ic)}" alt="" loading="lazy"><div class="nm2">${I(it.id, esc(it.n), it.q)}<span>${SLOTN[it.s]}${it.o?" · optimal":""}${it.rl?" · niv. "+it.rl:""}</span></div>
+        <label><input type="checkbox" data-got="${it.id}"${got[it.id]?" checked":""}>Obtenu</label></div>`;
+    }
+    if (GNOTES[g]) h += `<div class="note" style="margin-bottom:0">${GNOTES[g]}</div>`;
+    h += `</div>`;
+  }
+  $("#g-farm").innerHTML = h;
+  $("#g-farm").querySelectorAll("input[data-got]").forEach(c => c.addEventListener("change", () => {
+    const id = +c.dataset.got; if (c.checked) got[id] = 1; else delete got[id];
+    store.set("bm-got", got); renderFarm(); renderList();
+  }));
+}
+function slotOf(id){ for (const k in fiche) if (fiche[k] === id) return k; return null; }
+
+function renderProg(){
+  const best = ITEMS.filter(x => x.o), n = best.filter(x => got[x.id]).length;
+  $("#prog").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:baseline"><span>Pré-BiS optimal obtenu</span><b>${n} / ${best.length}</b></div><div class="bar"><i style="width:${Math.round(100*n/best.length)}%"></i></div>`;
+}
+function renderList(){
+  renderProg();
+  let h = `<div class="btnrow"><button class="btn prim" id="fillbest">Mettre tout le pré-BiS optimal</button><button class="btn" id="clearall">Vider la fiche</button></div>`;
+  for (const [s, label] of SLOTS){
+    const list = ITEMS.filter(x => x.s === s);
+    h += `<div class="slot" id="slot-${s}"><h3>${label}</h3>`;
+    for (const it of list){
+      const on = !!slotOf(it.id);
+      h += `<div class="it${it.o?" best":""}${it.rl > LV ? " far" : ""}"><img class="ico q${it.q}" src="${IC(it.ic)}" alt="" loading="lazy">
+        <div class="bd"><div class="nm">${I(it.id, esc(it.n), it.q)}<span class="tag ${it.o?"o":it.x?"x":"a"}">${it.o?"Optimal":it.x||"Alternative"}</span></div>
+        <div class="src">${it.src}</div>${chips(it)}</div>
+        <button class="add" data-id="${it.id}" aria-pressed="${on}" aria-label="${on?"Retirer de":"Ajouter à"} la fiche : ${esc(it.n)}">${on?"✓":"+"}</button></div>`;
+    }
+    if (NOTES[s]) h += `<div class="note">${NOTES[s]}</div>`;
+    h += `</div>`;
+  }
+  $("#g-list").innerHTML = h;
+  $("#g-list").querySelectorAll(".add").forEach(b => b.addEventListener("click", () => toggle(+b.dataset.id)));
+  $("#fillbest").addEventListener("click", () => {
+    fiche = {}; const rings = [], trk = [];
+    for (const it of ITEMS) if (it.o){
+      if (it.s === "ring") rings.push(it.id); else if (it.s === "trinket") trk.push(it.id); else fiche[it.s] = it.id;
+    }
+    [fiche.ring1, fiche.ring2] = rings; [fiche.trinket1, fiche.trinket2] = trk;
+    save(); toast("Pré-BiS optimal ajouté à ta fiche");
+  });
+  $("#clearall").addEventListener("click", () => { fiche = {}; save(); toast("Fiche vidée"); });
+}
+function toggle(id){
+  const it = BYID[id], cur = slotOf(id);
+  if (cur){ delete fiche[cur]; save(); toast("Retiré : " + it.n); return; }
+  if (it.s === "ring" || it.s === "trinket"){
+    const a = it.s + "1", b = it.s + "2";
+    if (!fiche[a]) fiche[a] = id;
+    else if (!fiche[b]) fiche[b] = id;
+    else { const old = BYID[fiche[b]]; fiche[b] = id; toast("Remplace " + old.n); save(); return; }
+  } else {
+    const old = fiche[it.s]; fiche[it.s] = id;
+    if (old){ toast("Remplace " + BYID[old].n); save(); return; }
+  }
+  save(); toast("Ajouté à ta fiche");
+}
+function save(){ store.set("bm-fiche", fiche); renderList(); renderDoll(); }
+
+function totals(){
+  const t = {agi:0,int:0,sta:0,str:0,spi:0,ap:0,hit:0,crit:0,mp5:0,arm:0}, fx = [];
+  let devil = 0, bm = 0;
+  for (const k in fiche){ const it = BYID[fiche[k]]; for (const s in it.st) t[s] += it.st[s]; if (it.fx) fx.push(`<b>${esc(it.n)}</b> : ${it.fx}`); if (it.set==="devil") devil++; if (it.set==="bm") bm++; }
+  if (devil >= 2){ t.hit += 2; fx.push("<b>Armure de diablosaure (2 pièces)</b> : +2 % de toucher, déjà compté"); }
+  if (bm >= 2) fx.push("<b>Armure de belluaire (2 pièces)</b> : +8 à toutes les résistances. À 4 pièces : tes tirs peuvent te rendre 200 de mana");
+  return {t, fx};
+}
+function dollSlot([k, label], side){
+  const id = fiche[k], it = id && BYID[id];
+  if (!it) return `<button class="ds empty" data-k="${k}"><span class="ico"></span><span class="t">${label}<em>vide</em></span></button>`;
+  return `<button class="ds" data-k="${k}"><img class="ico q${it.q}" src="${IC(it.ic)}" alt=""><span class="t" style="color:var(--q${it.q})">${esc(it.n)}</span></button>`;
+}
+function gauge(hit){
+  const cap = 8, p = Math.min(hit / cap, 1), r = 52, c = 2 * Math.PI * r * 0.75;
+  const col = hit >= cap ? "#9fe08a" : "#E3A535";
+  return `<svg class="gauge" viewBox="0 0 140 130" role="img" aria-label="Toucher : ${hit} % sur 8 %">
+    <g transform="rotate(135 70 70)"><circle cx="70" cy="70" r="${r}" fill="none" stroke="#ffffff1a" stroke-width="11" stroke-dasharray="${c} 999" stroke-linecap="round"/>
+    <circle cx="70" cy="70" r="${r}" fill="none" stroke="${col}" stroke-width="11" stroke-dasharray="${c*p} 999" stroke-linecap="round"/></g>
+    <text x="70" y="72" text-anchor="middle" class="lbl">${String(+hit.toFixed(1)).replace(".",",")} %</text>
+    <text x="70" y="92" text-anchor="middle" class="lb2">toucher / 8 %</text></svg>`;
+}
+function renderDoll(){
+  const n = Object.keys(fiche).length;
+  $("#cnt").textContent = n + "/16";
+  const {t, fx} = totals();
+  const hint = t.hit >= 8 ? "Objectif atteint : tout le toucher en plus est perdu."
+    : `Il te manque ${String(+(8 - t.hit).toFixed(1)).replace(".",",")} %. La lunette ${I(18283,"Biznicks",3)} donne +3 %.`;
+  let h = `<div class="doll"><div class="col l">${DOLL_L.map(dollSlot).join("")}</div>
+    <div class="center">${gauge(t.hit)}<div class="gnote">${hint}</div></div>
+    <div class="col r">${DOLL_R.map(dollSlot).join("")}</div></div>
+    <div class="weap">${DOLL_W.map(dollSlot).join("")}</div>
+    <div class="statbox"><h3 style="margin-bottom:10px">Ce que t'apporte ta fiche</h3><div class="statgrid">
+      <div class="sv"><b>${t.agi}</b><span>Agilité</span></div>
+      <div class="sv"><b>${t.int}</b><span>Intelligence</span></div>
+      <div class="sv"><b>${t.ap}</b><span>Puiss. d'attaque</span></div>
+      <div class="sv hit"><b>${String(+t.hit.toFixed(1)).replace(".",",")} %</b><span>Toucher</span></div>
+      <div class="sv"><b>${t.crit} %</b><span>Critique (bonus)</span></div>
+      <div class="sv"><b>${t.sta}</b><span>Endurance</span></div>
+    </div>
+    <p class="small mut" style="margin:10px 0 0">Bonus des objets seulement, sans les enchantements ni ton personnage. Armure : ${t.arm}${t.spi?` · Esprit : ${t.spi}`:""}${t.mp5?` · ${t.mp5} mana/5 s`:""}.</p>
+    ${fx.length?`<ul class="fxl">${fx.map(f=>`<li>${f}</li>`).join("")}</ul>`:""}</div>`;
+  if (!n) h = `<div class="note">Ta fiche est vide. Ajoute des objets avec <b>+</b> dans la liste Pré-BiS, ou remplis-la d'un coup.</div><div class="btnrow"><button class="btn prim" id="fill2">Mettre tout le pré-BiS optimal</button></div>` + h;
+  $("#g-doll").innerHTML = h;
+  const f2 = $("#fill2"); if (f2) f2.addEventListener("click", () => $("#fillbest").click());
+  $("#g-doll").querySelectorAll(".ds").forEach(b => b.addEventListener("click", () => {
+    const k = b.dataset.k, id = fiche[k];
+    if (!id){ const s = k.replace(/[12]$/, ""); seg("list"); const el = $("#slot-" + s); if (el) el.scrollIntoView({behavior:"smooth", block:"start"}); return; }
+    const it = BYID[id];
+    openSheet(`<div class="hd"><img src="${IC(it.ic)}" alt=""><div><div class="nm" style="font-weight:700">${I(it.id, esc(it.n), it.q)}</div><div class="small mut">${it.src}</div></div><button class="x" aria-label="Fermer">×</button></div>
+      ${chips(it)}<div class="btnrow" style="margin-top:14px"><a class="btn prim" style="text-decoration:none" href="${WH}item=${it.id}" target="_blank" rel="noopener">Voir sur Wowhead</a><button class="btn" id="rm">Retirer de la fiche</button></div>`);
+    $("#rm").addEventListener("click", () => { delete fiche[k]; save(); closeSheet(); toast("Retiré : " + it.n); });
+  }));
+}
+function seg(v){
+  for (const k of ["list","farm","doll"]){ $("#seg-"+k).setAttribute("aria-selected", v === k); $("#g-"+k).hidden = v !== k; }
+  store.set("bm-seg", v);
+}
+
+/* ---------- TALENTS ---------- */
+// [ligne, colonne, nom, icône, points, max, description, id du sort]
+const TREES = [
+ {n:"Maîtrise des bêtes", pts:31, t:[
+  [1,2,"Aspects mortels","spell_nature_ravenform",5,5,"Avec Aspect du faucon, tes tirs automatiques ont 10 % de chances d'augmenter ta vitesse d'attaque à distance de 30 % pendant 12 s.",19552],
+  [1,3,"Entraînement à l'Endurance","spell_nature_reincarnation",1,5,"+3 % de vie et d'armure pour ton familier (+15 % à 5/5). Ajoute des points si ton familier meurt trop.",19583],
+  [2,1,"Feu focalisé","inv_weapon_crossbow_10",2,2,"+2 % à tous les dégâts, les tiens et ceux de ton familier, tant qu'il est actif.",1223755],
+  [2,2,"Aspect du singe amélioré","ability_hunter_aspectofthemonkey",0,3,"Aspect du singe donne +6 % d'esquive en plus, et ton familier en reçoit la moitié."],
+  [2,3,"Ressusciter le familier amélioré","ability_hunter_beastsoothe",2,2,"Ressusciter le familier : 6 s plus rapide, 40 % moins cher, et il revient avec 30 % de vie en plus.",24443],
+  [3,1,"Science des chemins","ability_mount_jungletiger",0,2,"Aspects de la meute et du guépard : +6 % de vitesse."],
+  [3,2,"Rapidité bestiale","ability_druid_dash",1,1,"+30 % de vitesse de déplacement pour ton familier.",19596],
+  [3,3,"Fureur libérée","ability_bullrush",5,5,"+15 % de dégâts pour tes faucons et ton familier.",19616],
+  [4,1,"Guérison du familier améliorée","ability_hunter_mendpet",0,2,"Guérison du familier peut dissiper un effet néfaste à chaque soin et coûte 20 % de mana en moins."],
+  [4,3,"Ferocité","inv_misc_monsterclaw_04",5,5,"+10 % de chances de critique pour tes faucons et ton familier.",19598],
+  [4,4,"Invocation de faucon","ability_hunter_animalhandler",1,1,"Un faucon pique sur ta cible puis l'attaque pendant 18 s. Deux faucons maximum. Partage sa recharge avec Tir des arcanes. Dégâts réduits d'environ 25 % le 4 déc.",1293241],
+  [5,1,"Engagement spirituel","ability_druid_demoralizingroar",0,2,"Toi et ton familier récupérez 1 % de vos points de vie toutes les 5 s."],
+  [5,2,"Intimidation","ability_devour",1,1,"Ton familier étourdit la cible 3 s avec un critique garanti, et prend beaucoup de menace.",19577],
+  [5,4,"Discipline bestiale","spell_nature_abolishmagic",2,2,"+20 % de focalisation pour ton familier, et 50 % de ta récupération de mana continue pendant tes sorts. Essentiel contre le manque de mana.",19590],
+  [6,3,"Frénésie","inv_misc_monsterclaw_03",5,5,"Après chaque critique, ton familier gagne +30 % de vitesse d'attaque pendant 8 s.",19621],
+  [7,2,"Courroux bestial","ability_druid_ferociousbite",1,1,"Ton familier fait +50 % de dégâts pendant 18 s et ne peut plus être arrêté. 2 min de recharge. Ta grosse fenêtre de dégâts.",19574]
+ ]},
+ {n:"Précision", pts:20, t:[
+  [1,1,"Oeil de faucon","ability_townwatch",3,3,"+6 m de portée pour tes armes à distance.",19498],
+  [1,2,"Trait de choc amélioré","spell_frost_stun",0,5,"Trait de choc a 20 % de chances d'étourdir la cible 3 s."],
+  [1,3,"Attaques mortelles","ability_searingarrow",5,5,"+5 % de chances de critique avec toutes tes attaques. Ton familier en profite aussi.",19426],
+  [2,1,"Morsures et piqûres améliorées","ability_hunter_quickshot",0,3,"Morsure de serpent +20 %, Morsure de vipère −6 s de recharge, Piqûre de scorpide +45 s."],
+  [2,2,"Efficacité","spell_frost_wizardmark",0,5,"Tes tirs, morsures et techniques de mêlée coûtent 15 % de mana en moins."],
+  [2,3,"Visée minutieuse","ability_hunter_zenarchery",5,5,"Ta puissance d'attaque augmente de 100 % de ton Intelligence. C'est pour ça que l'Intelligence compte autant que l'Agilité.",1223984],
+  [3,1,"Tueur rapide","ability_hunter_rapidkilling",2,2,"Tir rapide recharge 2 min plus vite. Quand tu tues un adversaire, ton prochain tir fait +20 % de dégâts (20 s).",415405],
+  [3,2,"Tir des arcanes amélioré","ability_impalingbolt",0,5,"Tir des arcanes recharge 1,5 s plus vite (pas Invocation de faucon)."],
+  [3,4,"Loup solitaire","ability_mount_whitedirewolf",0,1,"+15 % de dégâts sans familier (20 % avant le 4 déc.). Pas pour toi : ta spé repose sur le familier."],
+  [4,2,"Aura de précision","ability_trueshot",1,1,"+90 de puissance d'attaque à distance pour ton groupe (rang max ; 100 avant le 4 déc.). Seuls les chasseurs en profitent.",1299346],
+  [4,3,"Coups mortels","ability_piercedamage",4,5,"+24 % de dégâts sur les critiques de tes techniques à distance (+30 % à 5/5).",19485],
+  [5,1,"Recouvrement rapide","ability_hunter_rapidregeneration",0,2,"Morsure de serpent te fait garder 50 % de ta récupération de mana pendant 15 s."],
+  [5,3,"Barrage","ability_upgrademoonglaive",0,3,"+15 % de dégâts pour Flèches multiples, Visée et Salve."],
+  [5,4,"Flèche de dispersion","ability_golemstormbolt",0,1,"Tir à courte portée qui désoriente la cible 4 s."],
+  [6,3,"Spécialisation Armes à distance","inv_weapon_rifle_06",0,5,"+5 % de dégâts avec les armes à distance."],
+  [7,2,"Tir de précision","hunter_pvp_snipershot",0,1,"Tir à longue portée : dégâts de l'arme + 320, et +10 m de portée pour tes 3 prochains tirs."]
+ ]},
+ {n:"Survie", pts:0, t:[
+  [1,2,"Pistage amélioré","inv_misc_head_dragon_black",0,5,"+5 % de dégâts contre le type de créature que tu pistes."],
+  [1,3,"Déviation","ability_parry",0,5,"+5 % de chances de parer."],
+  [2,1,"Piège","spell_nature_stranglevines",0,5,"Tes pièges immobilisent les cibles touchées pendant 5 s."],
+  [2,2,"Frappes sauvages","ability_racial_bloodrage",0,2,"+4 % de critique pour tes techniques de mêlée."],
+  [2,3,"Survivant","spell_shadow_twilight",0,5,"+10 % de points de vie."],
+  [2,4,"Coupure d'ailes améliorée","ability_rogue_trip",0,3,"Coupure d'ailes a 20 % de chances d'immobiliser la cible 5 s."],
+  [3,1,"Pièges astucieux","spell_nature_timestop",0,2,"Pièges de glace : +30 % de durée. Pièges de feu : +30 % de dégâts."],
+  [3,2,"Pied sûr","ability_kick",0,3,"+3 % de toucher, et les ralentissements durent 30 % moins longtemps."],
+  [3,3,"Dissuasion","ability_whirlwind",0,1,"+25 % d'esquive et de parade pendant 10 s."],
+  [4,1,"Tactique de survie","ability_ensnare",0,2,"+10 % de toucher pour tes pièges et Feindre la mort."],
+  [4,2,"Tranchant de prédateur","ability_dualwield",0,5,"+30 % de dégâts critiques en mêlée, +50 % de dégâts en main gauche."],
+  [4,3,"Contre-attaque","ability_warrior_challange",0,1,"Après une parade : frappe et immobilise la cible 5 s."],
+  [5,1,"Ingéniosité","ability_hunter_resourcefulness",0,2,"Pièges et mêlée 60 % moins chers ; tes critiques peuvent te faire garder 50 % de récupération de mana pendant 30 s."],
+  [5,2,"Exposition de proie","ability_hunter_swiftstrike",0,2,"Contre une cible marquée, tes attaques peuvent activer Morsure de la mangouste."],
+  [5,3,"Discipline de survivaliste","ability_hunter_mastertactitian",0,2,"Pièges et Dissuasion rechargent 40 % plus vite."],
+  [5,4,"Coup de trotteur","ability_hunter_pet_tallstrider",0,1,"Frappe à 100 % des dégâts de l'arme, +30 % de vitesse pendant 3 s. Partage sa recharge avec Visée et Flèches multiples depuis le 4 déc."],
+  [6,3,"Réflexes éclairs","spell_nature_invisibilty",0,5,"+15 % d'Agilité."],
+  [7,2,"Frappes lacérantes","ability_gouge",0,1,"Morsure de la mangouste fait aussi saigner la cible (40 % de ses dégâts en 21 s)."]
+ ]}
+];
+const ORDER = [
+ [10,"Aspects mortels 1"],[11,"Aspects mortels 2"],[12,"Aspects mortels 3"],[13,"Aspects mortels 4"],[14,"Aspects mortels 5"],
+ [15,"Feu focalisé 1"],[16,"Feu focalisé 2"],[17,"Ressusciter le fam. amél. 1"],[18,"Ressusciter le fam. amél. 2"],[19,"Entraînement à l'Endurance 1"],
+ [20,"Rapidité bestiale"],[21,"Fureur libérée 1"],[22,"Fureur libérée 2"],[23,"Fureur libérée 3"],[24,"Fureur libérée 4"],
+ [25,"Invocation de faucon"],[26,"Fureur libérée 5"],[27,"Ferocité 1"],[28,"Ferocité 2"],[29,"Ferocité 3"],
+ [30,"Intimidation"],[31,"Ferocité 4"],[32,"Ferocité 5"],[33,"Discipline bestiale 1"],[34,"Discipline bestiale 2"],
+ [35,"Frénésie 1"],[36,"Frénésie 2"],[37,"Frénésie 3"],[38,"Frénésie 4"],[39,"Frénésie 5"],
+ [40,"Courroux bestial"],[41,"Attaques mortelles 1"],[42,"Attaques mortelles 2"],[43,"Attaques mortelles 3"],[44,"Attaques mortelles 4"],
+ [45,"Attaques mortelles 5"],[46,"Visée minutieuse 1"],[47,"Visée minutieuse 2"],[48,"Visée minutieuse 3"],[49,"Visée minutieuse 4"],
+ [50,"Visée minutieuse 5"],[51,"Oeil de faucon 1"],[52,"Oeil de faucon 2"],[53,"Oeil de faucon 3"],[54,"Tueur rapide 1"],
+ [55,"Tueur rapide 2"],[56,"Aura de précision"],[57,"Coups mortels 1"],[58,"Coups mortels 2"],[59,"Coups mortels 3"],[60,"Coups mortels 4"]
+];
+function renderTalents(){
+  let h = "";
+  TREES.forEach((tr, ti) => {
+    const cells = [];
+    for (let r = 1; r <= 7; r++) for (let c = 1; c <= 4; c++){
+      const i = tr.t.findIndex(x => x[0] === r && x[1] === c);
+      if (i < 0){ cells.push(`<div class="blank"></div>`); continue; }
+      const x = tr.t[i], cls = x[4] ? (x[4] === x[5] ? "on full" : "on") : "";
+      cells.push(`<button class="tal ${cls}" data-t="${ti}-${i}" aria-label="${esc(x[2])} ${x[4]}/${x[5]}"><img src="${IC(x[3])}" alt="" loading="lazy"><span class="rk">${x[4]}/${x[5]}</span></button>`);
+    }
+    // retire les lignes vides du bas de l'arbre (aucune ici) et affiche
+    h += `<div class="tree"><h3>${tr.n}<b>${tr.pts}</b></h3><div class="grid">${cells.join("")}</div></div>`;
+  });
+  h += `<div class="note"><b>Variante conseillée par Method</b> : si un autre chasseur de ton raid pose déjà ${S(1299346,"Aura de précision")}, retire-la et mets ce point dans Coups mortels (5/5).</div>`;
+  h += `<details class="leaf"><summary><div class="st"><h3>Ordre des points</h3><span>Un point par niveau, du 10 au 60</span></div></summary><div class="leafbody"><div class="order">${ORDER.map(o => `<div><b>${o[0]}</b>${o[1]}</div>`).join("")}</div></div></details>`;
+  h += `<details class="leaf"><summary><div class="st"><h3>Talents d'héritage</h3><span>Les points de compte</span></div></summary><div class="leafbody"><p>${S(1225503,"Économie des composants")} : tes techniques n'ont plus besoin de composants.</p><p>${S(1225499,"Gourmand")} : les bonus de nourriture durent deux fois plus longtemps.</p><p>${S(1225502,"Permanence")} : tes bonus de groupe durent deux fois plus longtemps, et le repos au camp 50 % de plus.</p></div></details>`;
+  $("#trees").innerHTML = h;
+  $("#trees").querySelectorAll(".tal").forEach(b => b.addEventListener("click", () => {
+    const [ti, i] = b.dataset.t.split("-").map(Number), x = TREES[ti].t[i];
+    openSheet(`<div class="hd"><img src="${IC(x[3])}" alt=""><div><h3>${x[7] ? S(x[7], esc(x[2])) : esc(x[2])}</h3><div class="small mut">${TREES[ti].n} · ${x[4]}/${x[5]} ${x[4] ? "dans le build" : "non pris"}</div></div><button class="x" aria-label="Fermer">×</button></div><p>${x[6]}</p>`);
+  }));
+}
+
+/* ---------- feuille du bas ---------- */
+function openSheet(html){
+  const sh = $("#sheet"); sh.innerHTML = html; $("#sheetbg").style.display = "block";
+  requestAnimationFrame(() => sh.classList.add("on"));
+  const x = sh.querySelector(".x"); if (x){ x.addEventListener("click", closeSheet); x.focus(); }
+}
+function closeSheet(){ $("#sheet").classList.remove("on"); $("#sheetbg").style.display = "none"; }
+$("#sheetbg").addEventListener("click", closeSheet);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+
+
+/* ---------- mon chasseur (données Blizzard) ---------- */
+const QCOL = {POOR:0, COMMON:1, UNCOMMON:2, RARE:3, EPIC:4, LEGENDARY:5};
+const STATFR = [["agility","Agilité"],["intellect","Intelligence"],["stamina","Endurance"],["strength","Force"],["spirit","Esprit"],
+  ["ranged_attack_power","Puiss. d'attaque à distance"],["attack_power","Puiss. d'attaque"],["ranged_crit","Critique à distance","%"],["melee_crit","Critique","%"],
+  ["ranged_haste","Hâte à distance","%"],["armor","Armure"],["health","Vie"],["power","Mana"]];
+let me = store.get("bm-me", null);          // {nom, region}
+let meData = store.get("bm-me-data", null); // dernière réponse
+function meForm(err){
+  return `${err ? `<div class="note" style="color:#f3c2ad">${err}</div>` : ""}
+  <p class="mut small">Ton personnage, tel que Blizzard le voit : équipement porté, statistiques et image. Il se met à jour quand tu te déconnectes du jeu.</p>
+  <div class="me-form"><label for="me-nom">Nom complet du personnage (prénom et nom)</label><input id="me-nom" autocomplete="off" placeholder="ex. Ada Brightwood" value="${me ? esc(me.nomAff || "") : ""}">
+  <label for="me-rg">Région</label><select id="me-rg"><option value="eu">Europe</option><option value="us">Amérique</option></select>
+  <div class="btnrow" style="margin-top:14px"><button class="btn prim" id="me-go">Afficher mon chasseur</button></div></div>`;
+}
+function fmtDate(ts){ try{ return new Date(ts).toLocaleString("fr-FR",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}); }catch(e){ return ""; } }
+function meView(d, note){
+  const img = d.images && (d.images["main-raw"] || d.images.main || d.images.inset || d.images.avatar);
+  const st = d.stats || {};
+  const stats = STATFR.filter(([k]) => typeof st[k] === "number").map(([k, l, u]) => `<div class="sv"><b>${u ? String(+st[k].toFixed(1)).replace(".",",") + " %" : Math.round(st[k])}</b><span>${l}</span></div>`).join("");
+  const preb = new Set(ITEMS.map(x => x.id));
+  const eq = (d.equipement || []).filter(i => i.id && !/SHIRT|TABARD/.test(i.emplacement || "")).map(i => {
+    const q = QCOL[i.qualite] ?? 1;
+    return `<div class="me-eq"><em>${esc(i.emplacementNom || "")}</em><div class="nm2">${I(i.id, esc(i.nom || "?"), q)}${preb.has(i.id) ? ` <span class="chip ok" style="display:inline-block">pré-BiS</span>` : ""}<span>${esc((i.stats || []).slice(0,3).join(" · "))}</span></div></div>`;
+  }).join("");
+  return `${note ? `<div class="note">${note}</div>` : ""}
+    <div class="me-id"><h3>${esc(d.nom || "")}</h3><span>Niveau ${d.niveau || "?"}${d.race ? " · " + esc(d.race) : ""}${d.classe ? " · " + esc(d.classe) : ""}</span></div>
+    <div class="me-hero">${img ? `<img src="${esc(img)}" alt="Ton personnage">` : `<div class="noimg">L'image de ton personnage n'est pas encore prête chez Blizzard : elle peut avoir quelques heures de retard.</div>`}</div>
+    ${d.derniereConnexion ? `<p class="small mut">État à ta dernière déconnexion : ${fmtDate(d.derniereConnexion)}.</p>` : ""}
+    ${stats ? `<div class="statbox"><h3 style="margin-bottom:10px">Tes statistiques</h3><div class="statgrid">${stats}</div></div>` : ""}
+    <div class="statbox"><h3 style="margin-bottom:6px">Ton équipement</h3>${eq || `<p class="small mut">Aucun objet reçu.</p>`}</div>
+    <div class="btnrow"><button class="btn prim" id="me-up">Actualiser</button><button class="btn" id="me-chg">Changer de personnage</button></div>`;
+}
+function syncGot(d){
+  let n = 0;
+  for (const i of (d.equipement || [])) if (BYID[i.id] && !got[i.id]){ got[i.id] = 1; n++; }
+  if (n){ store.set("bm-got", got); renderFarm(); renderList(); toast(n + (n > 1 ? " objets du pré-BiS cochés" : " objet du pré-BiS coché") + " automatiquement"); }
+}
+function bindMe(){
+  const go2 = $("#me-go");
+  if (go2) go2.addEventListener("click", () => {
+    const v = $("#me-nom").value.trim();
+    if (!/\S+\s+\S+/.test(v) && !/\S+-\S+/.test(v)){ renderMe("Il faut le nom complet : prénom et nom de famille du personnage."); return; }
+    me = { nom: v.toLowerCase().replace(/\s+/g, "-"), nomAff: v, region: $("#me-rg").value };
+    store.set("bm-me", me); meData = null; store.set("bm-me-data", null); loadMe(true);
+  });
+  const up = $("#me-up"); if (up) up.addEventListener("click", () => loadMe(true));
+  const chg = $("#me-chg"); if (chg) chg.addEventListener("click", () => { $("#me").innerHTML = meForm(); bindMe(); if (me) $("#me-rg").value = me.region || "eu"; });
+}
+function renderMe(err){
+  if (!me || err){ $("#me").innerHTML = meForm(err); bindMe(); return; }
+  $("#me").innerHTML = meData ? meView(meData) : `<p class="mut">Chargement de ton chasseur…</p>`; bindMe();
+}
+const MEERR = {
+  nom:"Le nom n'est pas valide : écris le prénom et le nom de famille du personnage.",
+  introuvable:"Personnage introuvable chez Blizzard. Vérifie le nom complet, qu'il est au moins niveau 10, et qu'il s'est déconnecté au moins une fois.",
+  config:"Le site n'est pas encore relié à Blizzard : les deux codes manquent dans les réglages Netlify.",
+  auth:"Blizzard refuse les codes du site : ils sont peut-être mal copiés dans Netlify.",
+  api:"Blizzard ne répond pas pour l'instant. Réessaie dans quelques minutes."
+};
+let meLoading = false;
+async function loadMe(force){
+  if (!me || meLoading) return;
+  if (!force && meData && Date.now() - (meData._t || 0) < 10 * 60 * 1000){ renderMe(); return; }
+  meLoading = true; renderMe();
+  try{
+    const r = await fetch(`/api/perso?nom=${encodeURIComponent(me.nom)}&region=${me.region || "eu"}`);
+    const j = await r.json().catch(() => ({ erreur: "api" }));
+    if (!r.ok || j.erreur){
+      const msg = MEERR[j.erreur] || MEERR.api;
+      if (j.erreur === "introuvable" || j.erreur === "nom") renderMe(msg);
+      else { $("#me").innerHTML = meData ? meView(meData, msg + " Voici les dernières infos reçues.") : `<div class="note">${msg}</div>` + meForm(); bindMe(); }
+    } else {
+      j._t = Date.now(); meData = j; store.set("bm-me-data", j); renderMe(); syncGot(j);
+    }
+  }catch(e){
+    $("#me").innerHTML = meData ? meView(meData, "Pas de connexion : voici les dernières infos reçues.") : `<div class="note">Impossible de joindre le site. Cet onglet ne marche qu'une fois le guide en ligne sur Netlify.</div>` + meForm();
+    bindMe();
+  }
+  meLoading = false;
+}
+
+/* ---------- ton niveau ---------- */
+function renderLv(){ $("#lvbtn").textContent = "Niv. " + LV; }
+$("#lvbtn").addEventListener("click", () => {
+  const draw = () => `<div class="hd"><div><h3>Ton niveau</h3><div class="small mut">Les objets et donjons encore hors de portée passent en retrait.</div></div><button class="x" aria-label="Fermer">×</button></div>
+    <div class="lvpick"><button id="lvm" aria-label="Baisser">−</button><b id="lvv">${LV}</b><button id="lvp" aria-label="Monter">+</button></div>`;
+  openSheet(draw());
+  const set = d => { LV = Math.max(1, Math.min(60, LV + d)); store.set("bm-lv", LV); $("#lvv").textContent = LV; renderLv(); renderList(); renderFarm(); };
+  $("#lvm").addEventListener("click", () => set(-1)); $("#lvp").addEventListener("click", () => set(1));
+});
+
+/* ---------- fiches Wowhead dans le guide ---------- */
+const WHC = {};
+function whClean(html){
+  const d = document.createElement("div"); d.innerHTML = html;
+  d.querySelectorAll("script,img,.whtt-sellprice,[style*='display:none'],[style*='display: none']").forEach(e => e.remove());
+  d.querySelectorAll("a").forEach(a => { const sp = document.createElement("span"); sp.className = a.className; sp.innerHTML = a.innerHTML; a.replaceWith(sp); });
+  return d.innerHTML;
+}
+async function whTip(type, id, href){
+  openSheet(`<div class="hd"><div><h3>Fiche Wowhead</h3></div><button class="x" aria-label="Fermer">×</button></div><div class="whtt" id="whbody">Chargement…</div>
+    <div class="btnrow"><a class="btn prim" style="text-decoration:none" href="${href}" target="_blank" rel="noopener">Ouvrir sur Wowhead</a></div>`);
+  const key = "wh-" + type + id;
+  try{
+    let j = WHC[key] || store.get(key, null);
+    if (!j){
+      const r = await fetch(`https://nether.wowhead.com/forever/fr/tooltip/${type}/${id}`);
+      if (!r.ok) throw 0;
+      j = await r.json(); j = { name: j.name, icon: j.icon, tooltip: whClean(j.tooltip || "") };
+      WHC[key] = j; store.set(key, j);
+    }
+    const b = $("#whbody"); if (!b) return;
+    b.innerHTML = (j.icon ? `<img src="${IC(j.icon)}" alt="" style="width:40px;height:40px;border-radius:6px;float:right;margin:0 0 6px 8px">` : "") + j.tooltip;
+  }catch(e){
+    const b = $("#whbody"); if (b) b.textContent = "Fiche indisponible sans connexion. Le bouton ouvre la page Wowhead.";
+  }
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("a.wh"); if (!a) return;
+  const m = a.href.match(/wowhead\.com\/forever\/fr\/(item|spell|quest)=(\d+)/); if (!m) return;
+  e.preventDefault(); whTip(m[1], m[2], a.href);
+});
+
+/* ---------- appli sur l'écran d'accueil ---------- */
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+let installEvt = null;
+const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const SHARE_IC = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg>`;
+function installHTML(){
+  let how;
+  if (isIOS()) how = `<ol class="prio">
+    <li>Ouvre ce guide dans <b>Safari</b> (pas dans une autre appli).</li>
+    <li>Touche le bouton <b>Partager</b> ${SHARE_IC} en bas de l'écran.</li>
+    <li>Choisis <b>« Sur l'écran d'accueil »</b>, puis <b>Ajouter</b>.</li></ol>`;
+  else if (installEvt) how = `<p>Ton téléphone peut l'installer en un geste :</p><div class="btnrow"><button class="btn prim" id="doinstall">Installer l'appli</button></div>`;
+  else how = `<ol class="prio">
+    <li>Ouvre le menu <b>⋮</b> en haut à droite de Chrome.</li>
+    <li>Choisis <b>« Installer l'application »</b> ou <b>« Ajouter à l'écran d'accueil »</b>.</li></ol>`;
+  return `<div class="hd"><img src="icon-192.png" alt=""><div><h3>Installe le carnet comme une appli</h3><div class="small mut">Une icône sur ton écran d'accueil, en plein écran, et ça marche même avec une connexion faible.</div></div><button class="x" aria-label="Fermer">×</button></div>
+    ${how}<p class="small mut" style="margin-top:10px">Tu retrouveras ces explications en bas de l'onglet Guide.</p>`;
+}
+function showInstall(){
+  openSheet(installHTML());
+  const b = $("#doinstall");
+  if (b) b.addEventListener("click", async () => { installEvt.prompt(); try { await installEvt.userChoice; } catch(e){} installEvt = null; closeSheet(); });
+}
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault(); installEvt = e;
+  if ($("#sheet").classList.contains("on") && $("#sheet").querySelector("ol.prio, #doinstall") && !isIOS()) showInstall();
+});
+window.addEventListener("appinstalled", () => { store.set("bm-install-seen", 1); toast("Carnet installé"); });
+if (!isStandalone() && !store.get("bm-install-seen", 0)){
+  store.set("bm-install-seen", 1);
+  setTimeout(showInstall, 1200);
+}
+
+/* ---------- navigation ---------- */
+function go(v){
+  document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === v));
+  document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
+  document.body.dataset.v = v; store.set("bm-tab", v); window.scrollTo(0, 0);
+  if (v === "me") loadMe(false);
+}
+document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => go(b.dataset.v)));
+$("#seg-list").addEventListener("click", () => seg("list"));
+$("#seg-doll").addEventListener("click", () => seg("doll"));
+$("#seg-farm").addEventListener("click", () => seg("farm"));
+
+$("#installagain").addEventListener("click", showInstall);
+renderMe(); renderLv(); renderGuide(); renderList(); renderFarm(); renderDoll(); renderTalents();
+seg(store.get("bm-seg", "list"));
+go(store.get("bm-tab", "guide"));
+</script>
+</body>
+</html>
