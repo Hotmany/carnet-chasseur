@@ -213,16 +213,31 @@ body:not([data-v="guide"]) .lvbtn{top:12px}
 .ck.done span{opacity:.55;text-decoration:line-through}
 .me-form label{display:block;font-size:14px;color:var(--sage);margin:12px 0 4px}
 .me-form input,.me-form select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:var(--r-sm);border:1px solid var(--moss2);background:#0f221c;color:var(--bone)}
-.me-hero{position:relative;background:radial-gradient(70% 60% at 50% 40%,#2f5a4c 0%,var(--moss) 70%);border-radius:var(--r-md);overflow:hidden;min-height:180px;margin:8px 0 12px;text-align:center}
-.me-hero img{display:block;width:100%;max-width:420px;margin:0 auto;aspect-ratio:auto}
-.me-hero .noimg{padding:40px 16px;color:var(--bone2)}
-.me-id{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
-.me-id h3{font-size:28px}
-.me-id span{color:var(--sage);font-size:14px}
-.me-eq{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #ffffff12}
-.me-eq em{font-style:normal;font-size:12.5px;color:var(--sage);width:74px;flex:none}
-.me-eq .nm2{flex:1;min-width:0;font-size:14.5px;line-height:1.25}
-.me-eq .nm2 span{display:block;font-size:12.5px;color:var(--bone2)}
+.me-top{display:flex;align-items:center;gap:10px;margin:4px 0 10px}
+.me-top .who{flex:1;min-width:0}
+.me-top h3{font-size:26px;line-height:1.05}
+.me-top .who span{display:block;color:var(--sage);font-size:13.5px}
+.ibtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--moss2);background:var(--moss);color:var(--bone);cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
+.ibtn svg{width:20px;height:20px}
+.pd{display:grid;grid-template-columns:52px 1fr 52px;gap:6px;align-items:stretch;
+  background:radial-gradient(60% 55% at 50% 42%,#3a6b5b 0%,#23463b 55%,#173129 100%);border-radius:var(--r-md);padding:10px;position:relative;overflow:hidden}
+.pd .colx{display:flex;flex-direction:column;gap:6px;z-index:2}
+.pd .mid{position:relative;min-height:100%;overflow:hidden}
+.pd .mid img{position:absolute;left:50%;top:50%;height:132%;width:auto;max-width:none;transform:translate(-50%,-48%);pointer-events:none;filter:drop-shadow(0 6px 12px #0008)}
+.pd .mid .noimg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--bone2);font-size:13px;padding:10px}
+.pd .bot{grid-column:1/-1;display:flex;justify-content:center;gap:6px;z-index:2;margin-top:2px}
+.sl{position:relative;width:52px;height:52px;border-radius:9px;border:2px solid #ffffff22;background:#0d1d18 center/cover no-repeat;padding:0;cursor:pointer;box-shadow:0 2px 6px #0006}
+.sl.q0{border-color:#9d9d9d88}.sl.q1{border-color:#ffffff66}.sl.q2{border-color:#1eff00aa}.sl.q3{border-color:#3d9bffcc}.sl.q4{border-color:#b75cffcc}.sl.q5{border-color:#ff8000cc}
+.sl.empty{background:repeating-linear-gradient(45deg,#0003 0 4px,#0000 4px 8px);border-style:dashed;cursor:default}
+.sl .st{position:absolute;right:-5px;top:-5px;width:18px;height:18px;border-radius:50%;background:var(--amber);color:#1b1306;font-size:11px;line-height:18px;text-align:center;font-weight:700}
+.sl:focus-visible{outline:2px solid var(--amber2)}
+.me-meta{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--bone2);margin:8px 2px 0}
+.me-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 0}
+.me-stats div{background:var(--moss);border-radius:8px;padding:7px 6px;text-align:center}
+.me-stats b{display:block;font-family:var(--disp);font-weight:800;font-size:21px;line-height:1.05}
+.me-stats span{font-size:11.5px;color:var(--sage);line-height:1.15;display:block}
+.me-stats .hl b{color:var(--amber2)}
+@media (min-width:600px){.pd{grid-template-columns:60px 1fr 60px}.sl{width:60px;height:60px}}
 .whtt{font-size:14.5px;line-height:1.45;background:#0d1a16;border:1px solid #ffffff1a;border-radius:var(--r-sm);padding:10px 12px;margin:4px 0 12px}
 .whtt table{border-collapse:collapse;width:100%}
 .whtt td,.whtt th{padding:0;vertical-align:top;text-align:left;font-weight:400}
@@ -280,7 +295,6 @@ body:not([data-v="guide"]) .sub,body:not([data-v="guide"]) .claw{display:none}
 
   <!-- ===================== MON PERSO ===================== -->
   <section class="view" id="v-me" aria-label="Mon chasseur">
-    <h2>Mon chasseur</h2>
     <div id="me"></div>
   </section>
 
@@ -880,29 +894,56 @@ const STATFR = [["agility","Agilité"],["intellect","Intelligence"],["stamina","
 let me = store.get("bm-me", null);          // {nom, region}
 let meData = store.get("bm-me-data", null); // dernière réponse
 function meForm(err){
-  return `${err ? `<div class="note" style="color:#f3c2ad">${err}</div>` : ""}
+  return `<h2>Mon chasseur</h2>${err ? `<div class="note" style="color:#f3c2ad">${err}</div>` : ""}
   <p class="mut small">Ton personnage, tel que Blizzard le voit : équipement porté, statistiques et image. Il se met à jour quand tu te déconnectes du jeu.</p>
   <div class="me-form"><label for="me-nom">Nom complet du personnage (prénom et nom)</label><input id="me-nom" autocomplete="off" placeholder="ex. Ada Brightwood" value="${me ? esc(me.nomAff || "") : ""}">
   <label for="me-rg">Région</label><select id="me-rg"><option value="eu">Europe</option><option value="us">Amérique</option></select>
   <div class="btnrow" style="margin-top:14px"><button class="btn prim" id="me-go">Afficher mon chasseur</button></div></div>`;
 }
-function fmtDate(ts){ try{ return new Date(ts).toLocaleString("fr-FR",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}); }catch(e){ return ""; } }
+function fmtDate(ts){ try{ return new Date(ts).toLocaleString("fr-FR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}); }catch(e){ return ""; } }
+const PD_L = ["HEAD","NECK","SHOULDER","BACK","CHEST","WRIST","SHIRT","TABARD"];
+const PD_R = ["HANDS","WAIST","LEGS","FEET","FINGER_1","FINGER_2","TRINKET_1","TRINKET_2"];
+const PD_B = ["MAIN_HAND","OFF_HAND","RANGED"];
+const SLOTFR = {HEAD:"Tête",NECK:"Cou",SHOULDER:"Épaules",BACK:"Dos",CHEST:"Torse",SHIRT:"Chemise",TABARD:"Tabard",WRIST:"Poignets",HANDS:"Mains",WAIST:"Taille",LEGS:"Jambes",FEET:"Pieds",FINGER_1:"Bague",FINGER_2:"Bague",TRINKET_1:"Bijou",TRINKET_2:"Bijou",MAIN_HAND:"Arme",OFF_HAND:"Main gauche",RANGED:"À distance"};
+const ICONS = store.get("bm-icons", {});
+for (const it of ITEMS) ICONS[it.id] = it.ic;
+async function fillIcons(ids){
+  const need = [...new Set(ids)].filter(id => !ICONS[id]);
+  await Promise.all(need.map(async id => {
+    try{ const j = await fetch(`https://nether.wowhead.com/forever/fr/tooltip/item/${id}`).then(r => r.json()); if (j.icon) ICONS[id] = j.icon; }catch(e){}
+  }));
+  if (need.length) store.set("bm-icons", ICONS);
+  document.querySelectorAll(".sl[data-id]").forEach(b => { const ic = ICONS[b.dataset.id]; if (ic) b.style.backgroundImage = `url(${IC(ic).replace("/medium/","/large/")})`; });
+}
+const SPIN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>`;
+const PEN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>`;
 function meView(d, note){
   const img = d.images && (d.images["main-raw"] || d.images.main || d.images.inset || d.images.avatar);
-  const st = d.stats || {};
-  const stats = STATFR.filter(([k]) => typeof st[k] === "number").map(([k, l, u]) => `<div class="sv"><b>${u ? String(+st[k].toFixed(1)).replace(".",",") + " %" : Math.round(st[k])}</b><span>${l}</span></div>`).join("");
+  const by = {}; for (const i of (d.equipement || [])) if (i.emplacement) by[i.emplacement] = i;
   const preb = new Set(ITEMS.map(x => x.id));
-  const eq = (d.equipement || []).filter(i => i.id && !/SHIRT|TABARD/.test(i.emplacement || "")).map(i => {
-    const q = QCOL[i.qualite] ?? 1;
-    return `<div class="me-eq"><em>${esc(i.emplacementNom || "")}</em><div class="nm2">${I(i.id, esc(i.nom || "?"), q)}${preb.has(i.id) ? ` <span class="chip ok" style="display:inline-block">pré-BiS</span>` : ""}<span>${esc((i.stats || []).slice(0,3).join(" · "))}</span></div></div>`;
-  }).join("");
+  const slot = k => {
+    const i = by[k];
+    if (!i || !i.id) return (k === "SHIRT" || k === "TABARD") ? "" : `<span class="sl empty" title="${SLOTFR[k]} : vide"></span>`;
+    const q = QCOL[i.qualite] ?? 1, ic = ICONS[i.id];
+    return `<button class="sl q${q}" data-id="${i.id}" aria-label="${esc(SLOTFR[k] + " : " + (i.nom || ""))}"${ic ? ` style="background-image:url(${IC(ic).replace("/medium/","/large/")})"` : ""}>${preb.has(i.id) ? `<span class="st" aria-hidden="true">★</span>` : ""}</button>`;
+  };
+  const st = d.stats || {};
+  const S4 = [["agility","Agilité"],["intellect","Intell."],["stamina","Endur."],["ranged_attack_power","PA dist."],["ranged_crit","Critique","%"],["armor","Armure"],["health","Vie"],["power","Mana"]]
+    .filter(([k]) => typeof st[k] === "number")
+    .map(([k, l, u]) => `<div class="${k==="agility"||k==="ranged_crit"?"hl":""}"><b>${u ? String(+st[k].toFixed(1)).replace(".",",") + " %" : Math.round(st[k]).toLocaleString("fr-FR")}</b><span>${l}</span></div>`).join("");
+  const nb = (d.equipement || []).filter(i => preb.has(i.id)).length;
   return `${note ? `<div class="note">${note}</div>` : ""}
-    <div class="me-id"><h3>${esc(d.nom || "")}</h3><span>Niveau ${d.niveau || "?"}${d.race ? " · " + esc(d.race) : ""}${d.classe ? " · " + esc(d.classe) : ""}</span></div>
-    <div class="me-hero">${img ? `<img src="${esc(img)}" alt="Ton personnage">` : `<div class="noimg">L'image de ton personnage n'est pas encore prête chez Blizzard : elle peut avoir quelques heures de retard.</div>`}</div>
-    ${d.derniereConnexion ? `<p class="small mut">État à ta dernière déconnexion : ${fmtDate(d.derniereConnexion)}.</p>` : ""}
-    ${stats ? `<div class="statbox"><h3 style="margin-bottom:10px">Tes statistiques</h3><div class="statgrid">${stats}</div></div>` : ""}
-    <div class="statbox"><h3 style="margin-bottom:6px">Ton équipement</h3>${eq || `<p class="small mut">Aucun objet reçu.</p>`}</div>
-    <div class="btnrow"><button class="btn prim" id="me-up">Actualiser</button><button class="btn" id="me-chg">Changer de personnage</button></div>`;
+    <div class="me-top"><div class="who"><h3>${esc(d.nom || "")}</h3><span>Niveau ${d.niveau || "?"}${d.race ? " · " + esc(d.race) : ""}${d.classe ? " · " + esc(d.classe) : ""}</span></div>
+      <button class="ibtn" id="me-up" aria-label="Actualiser">${SPIN}</button><button class="ibtn" id="me-chg" aria-label="Changer de personnage">${PEN}</button></div>
+    <div class="pd">
+      <div class="colx">${PD_L.map(slot).join("")}</div>
+      <div class="mid">${img ? `<img src="${esc(img)}" alt="">` : `<div class="noimg">Image pas encore prête chez Blizzard (quelques heures de retard possibles).</div>`}</div>
+      <div class="colx">${PD_R.map(slot).join("")}</div>
+      <div class="bot">${PD_B.map(slot).join("")}</div>
+    </div>
+    <div class="me-meta"><span>★ ${nb} pièce${nb>1?"s":""} du pré-BiS portée${nb>1?"s":""}</span><span>${d.derniereConnexion ? "Déconnexion : " + fmtDate(d.derniereConnexion) : ""}</span></div>
+    ${S4 ? `<div class="me-stats">${S4}</div>` : ""}
+    <p class="small mut" style="margin-top:10px">Touche un objet pour voir sa fiche.</p>`;
 }
 function syncGot(d){
   let n = 0;
@@ -918,6 +959,8 @@ function bindMe(){
     store.set("bm-me", me); meData = null; store.set("bm-me-data", null); loadMe(true);
   });
   const up = $("#me-up"); if (up) up.addEventListener("click", () => loadMe(true));
+  document.querySelectorAll("#me .sl[data-id]").forEach(b => b.addEventListener("click", () => whTip("item", b.dataset.id, `${WH}item=${b.dataset.id}`)));
+  const ids = [...document.querySelectorAll("#me .sl[data-id]")].map(b => +b.dataset.id); if (ids.length) fillIcons(ids);
   const chg = $("#me-chg"); if (chg) chg.addEventListener("click", () => { $("#me").innerHTML = meForm(); bindMe(); if (me) $("#me-rg").value = me.region || "eu"; });
 }
 function renderMe(err){
