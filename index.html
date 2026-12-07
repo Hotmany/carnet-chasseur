@@ -164,14 +164,26 @@ details.leaf[open]>summary::after{transform:rotate(-135deg)}
 .tree{background:var(--moss);border-radius:var(--r-md);padding:12px;margin:0 0 14px}
 .tree h3{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
 .tree h3 b{font-size:28px;color:var(--amber2)}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,62px));justify-content:center;gap:12px 14px;position:relative}
-.tal{position:relative;aspect-ratio:1;border-radius:8px;border:0;padding:0;background:#0003;cursor:pointer;overflow:visible}
-.tal img{width:100%;height:100%;border-radius:8px;display:block;filter:grayscale(1) brightness(.45)}
-.tal.on img{filter:none;box-shadow:0 0 0 2px var(--amber)}
-.tal.full img{box-shadow:0 0 0 2px var(--amber2),0 0 12px #e3a53566}
-.tal .rk{position:absolute;right:-4px;bottom:-4px;background:#0d1d18;border:1px solid #ffffff2a;border-radius:5px;font-size:11.5px;padding:0 4px;line-height:17px;color:var(--bone2)}
-.tal.on .rk{color:#1b1306;background:var(--amber);border-color:var(--amber)}
-.blank{aspect-ratio:1}
+.tg{position:relative;width:min(100%,330px);aspect-ratio:4/7;margin:4px auto 2px}
+.tg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.tg .br{fill:none;stroke:var(--amber);stroke-width:5;stroke-linecap:round}
+.tg .glow{fill:none;stroke:var(--amber2);stroke-width:16;stroke-linecap:round;opacity:.16}
+.tg .tier{stroke:#ffffff0d;stroke-width:1.5}
+.tal{position:absolute;width:19%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.78);border-radius:9px;border:0;padding:0;background:var(--pine);cursor:pointer;overflow:visible;transition:transform .15s}
+.tal img{width:100%;height:100%;border-radius:9px;display:block;filter:grayscale(1) brightness(.5);opacity:.6;box-shadow:0 0 0 1px #ffffff1a}
+.tal.on{transform:translate(-50%,-50%)}
+.tal.on img{filter:none;opacity:1;box-shadow:0 0 0 2px var(--amber),0 3px 8px #0007}
+.tal.full img{box-shadow:0 0 0 2px var(--amber2),0 0 14px #e3a53588}
+.tal .rk{position:absolute;right:-6px;bottom:-6px;background:#0d1d18;border:1px solid #ffffff2a;border-radius:6px;font-size:11.5px;padding:0 4px;line-height:17px;color:var(--bone2)}
+.tal:not(.on) .rk{font-size:13px}
+.tal.on .rk{color:#1b1306;background:var(--amber);border-color:var(--amber);font-weight:600}
+.tal:focus-visible{outline:2px solid var(--bone);outline-offset:3px}
+details.tree{padding:0}
+details.tree>summary{list-style:none;cursor:pointer;padding:12px}
+details.tree>summary::-webkit-details-marker{display:none}
+details.tree>summary h3{margin:0}
+details.tree>summary span{display:block;color:var(--bone2);font-size:14px;margin-top:2px}
+details.tree .tg{margin-bottom:14px}
 .order{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 10px;font-size:14px}
 .order div{display:flex;gap:8px;padding:3px 0;border-bottom:1px solid #ffffff10}
 .order b{font-family:var(--disp);font-weight:800;color:var(--amber2);width:26px;text-align:right;flex:none}
@@ -855,15 +867,30 @@ const ORDER = [
 function renderTalents(){
   let h = "";
   TREES.forEach((tr, ti) => {
-    const cells = [];
-    for (let r = 1; r <= 7; r++) for (let c = 1; c <= 4; c++){
-      const i = tr.t.findIndex(x => x[0] === r && x[1] === c);
-      if (i < 0){ cells.push(`<div class="blank"></div>`); continue; }
-      const x = tr.t[i], cls = x[4] ? (x[4] === x[5] ? "on full" : "on") : "";
-      cells.push(`<button class="tal ${cls}" data-t="${ti}-${i}" aria-label="${esc(x[2])} ${x[4]}/${x[5]}"><img src="${IC(x[3])}" alt="" loading="lazy"><span class="rk">${x[4]}/${x[5]}</span></button>`);
-    }
-    // retire les lignes vides du bas de l'arbre (aucune ici) et affiche
-    h += `<div class="tree"><h3>${tr.n}<b>${tr.pts}</b></h3><div class="grid">${cells.join("")}</div></div>`;
+    // branches : chaque talent pris se relie au talent pris le plus proche du palier précédent
+    const X = c => (c - .5) * 100, Y = r => (r - .5) * 100, H = 38;
+    const taken = tr.t.filter(x => x[4]);
+    let paths = "";
+    taken.forEach(ch => {
+      const prev = taken.filter(p => p[0] < ch[0]);
+      if (!prev.length) return;
+      const tier = Math.max(...prev.map(p => p[0]));
+      const par = prev.filter(p => p[0] === tier)
+        .sort((a, b) => Math.abs(a[1] - ch[1]) - Math.abs(b[1] - ch[1]) || Math.abs(a[1] - 2.5) - Math.abs(b[1] - 2.5))[0];
+      const x1 = X(par[1]), y1 = Y(par[0]) + H, x2 = X(ch[1]), y2 = Y(ch[0]) - H, ym = (y1 + y2) / 2;
+      paths += `M${x1} ${y1}C${x1} ${ym} ${x2} ${ym} ${x2} ${y2}`;
+    });
+    let tiers = "";
+    for (let r = 1; r < 7; r++) tiers += `<line class="tier" x1="8" x2="392" y1="${r * 100}" y2="${r * 100}"/>`;
+    const svg = `<svg viewBox="0 0 400 700" aria-hidden="true">${tiers}${paths ? `<path class="glow" d="${paths}"/><path class="br" d="${paths}"/>` : ""}</svg>`;
+    const btns = tr.t.map((x, i) => {
+      const cls = x[4] ? (x[4] === x[5] ? "on full" : "on") : "";
+      return `<button class="tal ${cls}" style="left:${(x[1] - .5) * 25}%;top:${(x[0] - .5) / 7 * 100}%" data-t="${ti}-${i}" aria-label="${esc(x[2])} ${x[4]}/${x[5]}"><img src="${IC(x[3])}" alt="" loading="lazy"><span class="rk">${x[4]}/${x[5]}</span></button>`;
+    }).join("");
+    const tg = `<div class="tg">${svg}${btns}</div>`;
+    h += tr.pts
+      ? `<div class="tree"><h3>${tr.n}<b>${tr.pts}</b></h3>${tg}</div>`
+      : `<details class="tree"><summary><h3>${tr.n}<b>${tr.pts}</b></h3><span>Aucun point dans ce build. Touche pour voir l'arbre.</span></summary>${tg}</details>`;
   });
   h += `<div class="note"><b>Variante conseillée par Method</b> : si un autre chasseur de ton raid pose déjà ${S(1299346,"Aura de précision")}, retire-la et mets ce point dans Coups mortels (5/5).</div>`;
   h += `<details class="leaf"><summary><div class="st"><h3>Ordre des points</h3><span>Un point par niveau, du 10 au 60</span></div></summary><div class="leafbody"><div class="order">${ORDER.map(o => `<div><b>${o[0]}</b>${o[1]}</div>`).join("")}</div></div></details>`;
